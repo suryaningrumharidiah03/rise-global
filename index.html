@@ -5,7 +5,7 @@
 <style>
 /* VOICE occasion: a youth movement's landing page, confident and warm
    IDEA follow the person's own mockup: deep teal + gold, mountains, a flag at the summit
-   PICTURE the hero photo from the mockup, blended into the teal ground
+   PICTURE flat vector illustrations in brand colours: youth on a mountain ridge with the flag
    COLOUR deep teal #0d3a42 ground, gold #f2b232, warm white; value tints green/blue/gold/violet
    TYPE Montserrat 800 + Inter
    LAYOUT laptop: title left over the scene, flag right; phone: stacked, scene behind */
@@ -41,7 +41,7 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
 @media(max-width:980px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--teal);padding:8px max(5vw,16px) 16px}.links.open{display:flex}.links a{display:block;padding:12px 0}#menu{display:block}.nav .btn{display:none}}
 /* hero */
 .hero{position:relative;color:#fff;background:#0d3a42;overflow:hidden}
-.heroimg{position:absolute;top:0;right:0;height:100%;width:60%;object-fit:cover;object-position:center 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.heroimg{position:absolute;top:0;right:0;height:100%;width:60%;object-fit:cover;object-position:100% 80%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
 
 .hero .wrap{z-index:1}
 @media(max-width:800px){.heroimg{position:static;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(0deg,transparent,#000 25%);mask-image:linear-gradient(0deg,transparent,#000 25%)}.hero .wrap{min-height:0;padding-block:8px 40px}}
@@ -110,7 +110,7 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
 .arrow{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 .pubs{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
 .pub{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:14px}
-.book{flex:none;width:96px;height:auto;align-self:flex-start;object-fit:contain;border-radius:4px;box-shadow:2px 3px 8px #0003}
+.book{flex:none;width:90px;height:auto;align-self:flex-start;object-fit:contain;border-radius:4px;box-shadow:2px 3px 8px #0003}
 .pub h3{font-size:16px;margin-bottom:4px}
 .pub p{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .pill{display:inline-block;border:1.5px solid var(--teal2);color:var(--teal2);border-radius:20px;padding:5px 12px;font:700 12px Montserrat;text-decoration:none}
@@ -130,7 +130,7 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
 /* closing cta */
 .final{position:relative;color:#fff;background:#2a1d2a;overflow:hidden}
 .final{background:#2a1a18}
-.ctaimg{position:absolute;top:0;right:0;height:100%;width:48%;object-fit:cover;object-position:center 60%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.ctaimg{position:absolute;top:0;right:0;height:100%;width:48%;object-fit:cover;object-position:60% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
 
 .final .wrap{z-index:1}
 .final .wrap>div{max-width:min(640px,60%)}
@@ -173,7 +173,7 @@ footer{background:var(--teal);color:#d8e6e7;font-size:14px}
 </header>
 
 <section class="hero" id="top">
-  <img class="heroimg" src="img/hero.jpg" alt="Young people of RISE GLOBAL looking toward the mountains, with the Indonesian flag">
+  <img class="heroimg" src="img/hero.svg" alt="Illustration: young people of RISE GLOBAL in the mountains beside the Indonesian flag">
   <div class="wrap">
     <p class="kick">A Global Youth Movement</p>
     <h1>Build character. <span>Rise to lead.</span> Act for humanity.</h1>
@@ -256,7 +256,7 @@ footer{background:var(--teal);color:#d8e6e7;font-size:14px}
       <h2>Ideas That Move the World Forward.</h2>
       <div class="pubs">
         <div class="pub">
-          <img class="book" src="img/book.jpg" alt="NIRANTARA journal cover">
+          <img class="book" src="img/book.svg" alt="NIRANTARA journal cover">
           <div><h3>NIRANTARA</h3><p>Research, ideas, and community engagement.</p><a class="pill" href="#publications">Explore Publications →</a></div>
         </div>
         <div class="pub j">
@@ -280,7 +280,7 @@ footer{background:var(--teal);color:#d8e6e7;font-size:14px}
 </section>
 
 <section class="final" id="join">
-  <img class="ctaimg" src="img/cta.jpg" alt="">
+  <img class="ctaimg" src="img/cta.svg" alt="">
   <div class="wrap">
     <div>
       <h2>The future is not built by observers. <span>It is built by those who rise and act.</span></h2>
@@ -301,7 +301,7 @@ footer{background:var(--teal);color:#d8e6e7;font-size:14px}
 
 <script>
 {
-const scene=(src,alt)=>`<img class="ph" src="img/${src}.jpg" alt="${alt}" loading="lazy">`;
+const scene=(src,alt)=>`<img class="ph" src="img/${src}.svg" alt="${alt}" loading="lazy">`;
 const progs=[
  ['RISE Leadership','Character-based leadership development, training, and mentoring.','prog1'],
  ['RISE in Action','Community service, volunteering, and SDG-driven projects.','prog2'],
