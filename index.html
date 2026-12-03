@@ -313,7 +313,7 @@ const progs=[
 document.getElementById('pcards').innerHTML=progs.map(p=>`<article class="pc">${scene(p[2],p[0],'jpg')}<div class="t"><h3>${p[0]}</h3><p>${p[1]}</p></div></article>`).join('');
 const acts=[['Leadership Camp','Jan 2026','act1'],['Community Action','Dec 2025','act2'],['Global Youth Summit','Nov 2025','act3']];
 const track=document.getElementById('track');
-track.innerHTML=acts.map(a=>`<article class="act">${scene(a[2],a[0])}<h3>${a[0]}</h3><small>${a[1]}</small></article>`).join('');
+track.innerHTML=acts.map(a=>`<article class="act">${scene(a[2],a[0],'jpg')}<h3>${a[0]}</h3><small>${a[1]}</small></article>`).join('');
 const step=d=>track.scrollBy({left:d*track.clientWidth*.7,behavior:'smooth'});
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
