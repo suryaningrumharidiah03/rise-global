@@ -5,7 +5,7 @@
 <style>
 /* VOICE occasion: a youth movement's landing page, confident and warm
    IDEA follow the person's own mockup: deep teal + gold, mountains, a flag at the summit
-   PICTURE flat vector illustrations in brand colours: youth on a mountain ridge with the flag
+   PICTURE hero photo supplied by surya (youth on a hill at sunrise); vector illustrations elsewhere
    COLOUR deep teal #0d3a42 ground, gold #f2b232, warm white; value tints green/blue/gold/violet
    TYPE Montserrat 800 + Inter
    LAYOUT laptop: title left over the scene, flag right; phone: stacked, scene behind */
@@ -41,15 +41,16 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
 @media(max-width:980px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--teal);padding:8px max(5vw,16px) 16px}.links.open{display:flex}.links a{display:block;padding:12px 0}#menu{display:block}.nav .btn{display:none}}
 /* hero */
 .hero{position:relative;color:#fff;background:#0d3a42;overflow:hidden}
-.heroimg{position:absolute;top:0;right:0;height:100%;width:60%;object-fit:cover;object-position:100% 80%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d3a42f0 0%,#0d3a42c0 32%,#0d3a4240 55%,#0d3a4200 70%)}
 
 .hero .wrap{z-index:1}
-@media(max-width:800px){.heroimg{position:static;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(0deg,transparent,#000 25%);mask-image:linear-gradient(0deg,transparent,#000 25%)}.hero .wrap{min-height:0;padding-block:8px 40px}}
-.hero .wrap{position:relative;min-height:clamp(380px,32vw,440px);display:flex;flex-direction:column;justify-content:center;padding-block:40px}
+@media(max-width:800px){.hero::after{display:none}.heroimg{position:static;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(0deg,transparent,#000 25%);mask-image:linear-gradient(0deg,transparent,#000 25%)}.hero .wrap{min-height:0;padding-block:8px 40px}}
+.hero .wrap{position:relative;min-height:clamp(440px,42vw,580px);display:flex;flex-direction:column;justify-content:center;padding-block:40px}
 .hero .kick{color:var(--gold)}
 .hero h1{font-size:clamp(32px,3.8vw,48px);font-weight:900;line-height:1.04;text-transform:uppercase;max-width:20ch}
 .hero h1 span{color:var(--gold);display:block}
-.hero p{font-size:clamp(16px,1.6vw,19px);max-width:46ch;margin:18px 0 28px;color:#e6f0f0}
+.hero p{font-size:clamp(16px,1.5vw,18px);max-width:40ch;margin:18px 0 28px;color:#e6f0f0}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
 .phnote{position:absolute;right:16px;bottom:12px;font-size:12px;background:#0008;color:#fff;padding:4px 10px;border-radius:20px}
 /* pillars */
@@ -173,7 +174,7 @@ footer{background:var(--teal);color:#d8e6e7;font-size:14px}
 </header>
 
 <section class="hero" id="top">
-  <img class="heroimg" src="img/hero.svg" alt="Illustration: young people of RISE GLOBAL in the mountains beside the Indonesian flag">
+  <img class="heroimg" src="img/hero.jpg" alt="Young people of RISE GLOBAL standing on a hill at sunrise above the city">
   <div class="wrap">
     <p class="kick">A Global Youth Movement</p>
     <h1>Build character. <span>Rise to lead.</span> Act for humanity.</h1>
