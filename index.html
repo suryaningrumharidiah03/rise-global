@@ -124,9 +124,11 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
 .sdg .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
 .sdg p{color:var(--mute);margin:10px 0 0}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.tile{aspect-ratio:1;border-radius:6px;color:#fff;padding:8px;display:flex;flex-direction:column;justify-content:space-between}
-.tile b{font:900 clamp(20px,2.4vw,28px)/1 Montserrat}
-.tile span{font:700 9px/1.15 Montserrat;text-transform:uppercase}
+.tile{aspect-ratio:1;border-radius:6px;color:#fff;padding:7px;display:grid;grid-template-rows:auto auto 1fr;gap:3px;align-items:start}
+.tile b{font:900 clamp(18px,2.2vw,26px)/1 Montserrat}
+.tile span{font:700 clamp(6.5px,.6vw,7.5px)/1.15 Montserrat;text-transform:uppercase}
+.tile svg{width:52%;height:auto;justify-self:center;align-self:center;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.tile span{display:none}.tile svg{width:70%}}
 @media(max-width:900px){.sdg .wrap{grid-template-columns:1fr}}
 /* closing cta */
 .final{position:relative;color:#fff;background:#2a1d2a;overflow:hidden}
@@ -316,8 +318,14 @@ const step=d=>track.scrollBy({left:d*track.clientWidth*.7,behavior:'smooth'});
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
 track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+const ico={
+4:'<path d="M5 14q9.5-5 19 1q9.5-6 19-1v22q-9.5-5-19 1q-9.5-6-19-1z"/><path d="M24 15v22"/><path d="M34 4l4 4-9 9-5 1 1-5z" fill="#fff"/>',
+8:'<rect x="7" y="30" width="7" height="12" fill="#fff" stroke="none"/><rect x="18" y="24" width="7" height="18" fill="#fff" stroke="none"/><rect x="29" y="18" width="7" height="24" fill="#fff" stroke="none"/><path d="M5 24l11-9 8 5 16-13"/><path d="M33 6h7v7"/>',
+13:'<path d="M3 24q21-20 42 0q-21 20-42 0z"/><circle cx="24" cy="24" r="9" fill="#fff" stroke="none"/><path d="M17 21q4 1 5 4t-2 6M27 16q-1 4 2 5t5 3" stroke="#3F7E44" stroke-width="2"/>',
+16:'<path d="M8 20q6-9 15-5l9-7-1 8q7 2 11-1q-3 12-18 13q-9 0-16-8z" fill="#fff" stroke="none"/><path d="M15 26q-4 2-7 1" /><path d="M12 42h20M27 34l-6-6M20 31l5-5 6 6-5 5z" />',
+17:'<circle cx="24" cy="24" r="6"/><circle cx="24" cy="12" r="6"/><circle cx="35.4" cy="20.3" r="6"/><circle cx="31" cy="33.7" r="6"/><circle cx="17" cy="33.7" r="6"/><circle cx="12.6" cy="20.3" r="6"/>'};
 const sdgs=[[4,'Quality Education','#C5192D'],[8,'Decent Work and Economic Growth','#A21942'],[13,'Climate Action','#3F7E44'],[16,'Peace, Justice and Strong Institutions','#00689D'],[17,'Partnerships for the Goals','#19486A']];
-document.getElementById('tiles').innerHTML=sdgs.map(s=>`<div class="tile" style="background:${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+document.getElementById('tiles').innerHTML=sdgs.map(s=>`<div class="tile" style="background:${s[2]}" title="SDG ${s[0]}: ${s[1]}"><b>${s[0]}</b><span>${s[1]}</span><svg viewBox="0 0 48 48" aria-hidden="true">${ico[s[0]]}</svg></div>`).join('');
 const btn=document.getElementById('menu'),links=document.getElementById('links');
 btn.onclick=()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)};
 links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
