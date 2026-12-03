@@ -117,6 +117,8 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
 .pill{display:inline-block;border:1.5px solid var(--teal2);color:var(--teal2);border-radius:20px;padding:5px 12px;font:700 12px Montserrat;text-decoration:none}
 :root[data-theme=dark] .pill{border-color:var(--gold);color:var(--gold)}
 .pub.j{background:var(--soft);flex-direction:column;gap:6px}
+.ptypes{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.ptypes b{display:block;color:var(--ink);font:700 13.5px Montserrat,sans-serif}
 @media(max-width:1000px){.duo{grid-template-columns:1fr}.duo>section+section{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}}
 @media(max-width:560px){.act{flex-basis:70%}.pubs{grid-template-columns:1fr}}
 /* sdgs */
@@ -264,7 +266,10 @@ footer{background:var(--teal);color:#d8e6e7;font-size:14px}
         </div>
         <div class="pub j">
           <h3 style="display:flex;gap:8px;align-items:center"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2-3-2-6-3-10-2z"/><path d="M12 5v14"/></svg>DHS Journals</h3>
-          <p>A scholarly publication ecosystem providing opportunities for research dissemination.</p>
+          <ul class="ptypes">
+            <li><b>Journals</b> Six peer-reviewed titles: sustainability, business, accounting, public management, community service.</li>
+            <li><b>Proceedings</b> RISE GLOBAL Youth Conference, from 2027.</li>
+          </ul>
         </div>
       </div>
     </section>
