@@ -179,7 +179,7 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="RISE GLOBAL home"><img src="img/logo.svg" alt="RISE GLOBAL"></a>
+    <a class="brand" href="/" aria-label="RISE GLOBAL home"><img src="img/logo.svg" alt="RISE GLOBAL"></a>
     <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
     <ul class="links" id="links">
       <li><a href="#values">Core Values</a></li>
@@ -348,5 +348,8 @@ btn.onclick=()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-e
 links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 }
 </script>
+<a href="#" id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<style>#toTop{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 8px 20px #1d3b6140;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}#toTop.show{opacity:1;visibility:visible;transform:none}#toTop:hover{background:#ffc43f}#toTop svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}@media print{#toTop{display:none}}</style>
+<script>{const t=document.getElementById('toTop');const f=()=>t.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}</script>
 </body>
 </html>
