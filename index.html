@@ -43,6 +43,18 @@ header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(-
 .links a:hover{border-color:var(--gold)}
 #menu{display:none;background:none;border:1.5px solid var(--navy);color:var(--navy);border-radius:999px;height:42px;padding:0 16px;font:700 14px Montserrat}
 @media(max-width:1040px){.links{display:none;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;background:#fff;padding:8px max(5vw,16px) 20px;box-shadow:0 12px 20px #0002}.links.open{display:flex}.links a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}#menu{display:block}.nav>.btn{display:none}}
+/* dropdown */
+.links{align-items:center}
+.dd{position:relative}
+.dd>button{background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;font:600 15px Montserrat,sans-serif;color:var(--navy);padding:8px 0;display:flex;align-items:center;gap:6px}
+.dd>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.dd>button:hover,.dd.on>button{border-color:var(--gold)}
+.sub{list-style:none;margin:0;padding:8px;position:absolute;top:100%;left:-12px;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px #1d3b611f;display:none;z-index:40}
+.dd:hover .sub,.dd:focus-within .sub,.dd.open .sub{display:block}
+.links .sub a{display:block;padding:10px 12px;border:0;border-radius:8px;font-size:14.5px}
+.links .sub a:hover{background:var(--soft)}
+.sub small{display:block;font:400 12.5px Inter,sans-serif;color:var(--mute);margin-top:2px}
+@media(max-width:1040px){.dd>button{display:block;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}.dd>button::after{display:none}.sub{display:block;position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}.links .sub a{padding:12px 0;border-bottom:1px solid var(--line);border-radius:0}}
 @media(max-width:600px){.util{display:none}.nav{height:70px}.brand img{height:46px}.links{top:70px}}
 /* hero */
 .hero{position:relative;min-height:min(82svh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--navy2);overflow:hidden}
@@ -94,6 +106,12 @@ header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(-
 .pc p{margin:0;font-size:15px;line-height:1.5;color:var(--muted,#5a6878)}
 @media(max-width:1000px){.progs{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.progs{grid-template-columns:1fr}}
+.pcw{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:18px;padding:26px 30px;text-decoration:none;color:var(--ink);transition:box-shadow .2s,transform .2s}
+.pcw:hover{box-shadow:0 14px 30px #1d3b6114;transform:translateY(-3px)}
+.pcw .kick{margin-bottom:6px}
+.pcw h3{font-size:22px;color:var(--navy);margin-bottom:6px}
+.pcw p{margin:0;color:var(--mute);font-size:15.5px;max-width:70ch}
+.pcw p.kick{color:var(--green2);font-size:12px}
 /* stories */
 .stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .st img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
@@ -155,9 +173,14 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
     <ul class="links" id="links">
       <li><a href="#about">About</a></li>
       <li><a href="#programs">Our Programs</a></li>
+      <li class="dd"><button type="button" aria-expanded="false" aria-controls="sub-impact">Social Impact &amp; Service</button>
+        <ul class="sub" id="sub-impact">
+          <!-- add more Social Impact & Service tools here -->
+          <li><a href="umkm.html">UMKM Business Check<small>Feasibility &amp; scenario tool for small businesses</small></a></li>
+        </ul>
+      </li>
       <li><a href="#activities">Activities</a></li>
       <li><a href="#publications">Publications</a></li>
-      <li><a href="#sdgs">Global Network</a></li>
     </ul>
     <a class="btn gold" href="#join">Join Us</a>
   </div>
@@ -233,6 +256,7 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
       <a class="pc" href="#activities"><img src="img/prog3.jpg" alt="Youth delegates at a global summit" loading="lazy"><div><h3>RISE Global Dialogue</h3><p>Forums, discussions, and international exchange on global challenges.</p></div></a>
       <a class="pc" href="#activities"><img src="img/prog4.jpg" alt="Young innovators working together" loading="lazy"><div><h3>RISE Innovation</h3><p>Innovation, creativity, and solutions for societal needs.</p></div></a>
     </div>
+    <a class="pcw" href="umkm.html"><div><p class="kick">New · Social Impact &amp; Service</p><h3>UMKM Business Check</h3><p>A free tool for small businesses: check feasibility (NPV, IRR, payback, B/C ratio) and test pessimistic, normal and optimistic scenarios.</p></div><span class="btn gold">Try the tool →</span></a>
   </div>
 </section>
 
@@ -291,7 +315,7 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
     </div>
     <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#programs">Our Programs</a></li><li><a href="#activities">Activities</a></li></ul></div>
     <div><h4>Learn</h4><ul><li><a href="#publications">Publications</a></li><li><a href="https://dhsjournal.id/index.php/index/en" target="_blank" rel="noopener">DHS Journal</a></li><li><a href="#sdgs">Global Network</a></li></ul></div>
-    <div><h4>Get Involved</h4><ul><li><a href="#join">Join Us</a></li><li><a href="#programs">Programs</a></li></ul></div>
+    <div><h4>Get Involved</h4><ul><li><a href="#join">Join Us</a></li><li><a href="#programs">Programs</a></li><li><a href="umkm.html">UMKM Business Check</a></li></ul></div>
   </div>
   <div class="wrap fb"><span>Institutional support: PT Global Digital Sains Tekno</span><span>© 2026 RISE GLOBAL. All rights reserved.</span></div>
 </footer>
@@ -306,6 +330,7 @@ const ico={
 17:'<circle cx="24" cy="24" r="6"/><circle cx="24" cy="12" r="6"/><circle cx="35.4" cy="20.3" r="6"/><circle cx="31" cy="33.7" r="6"/><circle cx="17" cy="33.7" r="6"/><circle cx="12.6" cy="20.3" r="6"/>'};
 const sdgs=[[4,'Quality Education','#C5192D'],[8,'Decent Work and Economic Growth','#A21942'],[13,'Climate Action','#3F7E44'],[16,'Peace, Justice and Strong Institutions','#00689D'],[17,'Partnerships for the Goals','#19486A']];
 document.getElementById('tiles').innerHTML=sdgs.map(s=>`<div class="tile" style="background:${s[2]}" title="SDG ${s[0]}: ${s[1]}"><b>${s[0]}</b><span>${s[1]}</span><svg viewBox="0 0 48 48" aria-hidden="true">${ico[s[0]]}</svg></div>`).join('');
+document.querySelectorAll('.dd>button').forEach(b=>b.addEventListener('click',()=>{const d=b.parentElement,o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
 const btn=document.getElementById('menu'),links=document.getElementById('links');
 btn.onclick=()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)};
 links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
