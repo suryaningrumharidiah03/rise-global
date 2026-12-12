@@ -55,6 +55,18 @@ header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(-
 .links .sub a:hover{background:var(--soft)}
 .sub small{display:block;font:400 12.5px Inter,sans-serif;color:var(--mute);margin-top:2px}
 @media(max-width:1040px){.dd>button{display:block;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}.dd>button::after{display:none}.sub{display:block;position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}.links .sub a{padding:12px 0;border-bottom:1px solid var(--line);border-radius:0}}
+/* dropdown */
+.links{align-items:center}
+.dd{position:relative}
+.dd>button{background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;font:600 15px Montserrat,sans-serif;color:var(--navy);padding:8px 0;display:flex;align-items:center;gap:6px}
+.dd>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.dd>button:hover,.dd.on>button{border-color:var(--gold)}
+.sub{list-style:none;margin:0;padding:8px;position:absolute;top:100%;left:-12px;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px #1d3b611f;display:none;z-index:40}
+.dd:hover .sub,.dd:focus-within .sub,.dd.open .sub{display:block}
+.links .sub a{display:block;padding:10px 12px;border:0;border-radius:8px;font-size:14.5px}
+.links .sub a:hover{background:var(--soft)}
+.sub small{display:block;font:400 12.5px Inter,sans-serif;color:var(--mute);margin-top:2px}
+@media(max-width:1040px){.dd>button{display:block;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}.dd>button::after{display:none}.sub{display:block;position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}.links .sub a{padding:12px 0;border-bottom:1px solid var(--line);border-radius:0}}
 @media(max-width:600px){.util{display:none}.nav{height:70px}.brand img{height:46px}.links{top:70px}}
 /* hero */
 .hero{position:relative;min-height:min(82svh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--navy2);overflow:hidden}
@@ -106,6 +118,12 @@ header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(-
 .pc p{margin:0;font-size:15px;line-height:1.5;color:var(--muted,#5a6878)}
 @media(max-width:1000px){.progs{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.progs{grid-template-columns:1fr}}
+.pcw{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:18px;padding:26px 30px;text-decoration:none;color:var(--ink);transition:box-shadow .2s,transform .2s}
+.pcw:hover{box-shadow:0 14px 30px #1d3b6114;transform:translateY(-3px)}
+.pcw .kick{margin-bottom:6px}
+.pcw h3{font-size:22px;color:var(--navy);margin-bottom:6px}
+.pcw p{margin:0;color:var(--mute);font-size:15.5px;max-width:70ch}
+.pcw p.kick{color:var(--green2);font-size:12px}
 .pcw{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:18px;padding:26px 30px;text-decoration:none;color:var(--ink);transition:box-shadow .2s,transform .2s}
 .pcw:hover{box-shadow:0 14px 30px #1d3b6114;transform:translateY(-3px)}
 .pcw .kick{margin-bottom:6px}
@@ -178,6 +196,10 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
           <!-- add more Social Impact & Service tools here -->
           <li><a href="umkm.html">UMKM Business Check<small>Feasibility &amp; scenario tool for small businesses</small></a></li>
         </ul>
+      </li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#publications">Publications</a></li>
+    </ul>
       </li>
       <li><a href="#activities">Activities</a></li>
       <li><a href="#publications">Publications</a></li>
@@ -330,6 +352,7 @@ const ico={
 17:'<circle cx="24" cy="24" r="6"/><circle cx="24" cy="12" r="6"/><circle cx="35.4" cy="20.3" r="6"/><circle cx="31" cy="33.7" r="6"/><circle cx="17" cy="33.7" r="6"/><circle cx="12.6" cy="20.3" r="6"/>'};
 const sdgs=[[4,'Quality Education','#C5192D'],[8,'Decent Work and Economic Growth','#A21942'],[13,'Climate Action','#3F7E44'],[16,'Peace, Justice and Strong Institutions','#00689D'],[17,'Partnerships for the Goals','#19486A']];
 document.getElementById('tiles').innerHTML=sdgs.map(s=>`<div class="tile" style="background:${s[2]}" title="SDG ${s[0]}: ${s[1]}"><b>${s[0]}</b><span>${s[1]}</span><svg viewBox="0 0 48 48" aria-hidden="true">${ico[s[0]]}</svg></div>`).join('');
+document.querySelectorAll('.dd>button').forEach(b=>b.addEventListener('click',()=>{const d=b.parentElement,o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
 document.querySelectorAll('.dd>button').forEach(b=>b.addEventListener('click',()=>{const d=b.parentElement,o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
 const btn=document.getElementById('menu'),links=document.getElementById('links');
 btn.onclick=()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)};
