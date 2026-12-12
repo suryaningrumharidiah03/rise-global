@@ -1,173 +1,158 @@
-<title>RISE GLOBAL</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RISE GLOBAL | A Global Youth Movement</title>
+<meta name="claude:search" content="Preview of the redesigned RISE GLOBAL website, a youth movement landing page. A clean white navigation, a large sunrise hero photo, light program and activity cards, a publications panel, SDG tiles and a navy footer with the RISE GLOBAL logo.">
+<meta name="description" content="RISE GLOBAL is a youth-driven movement for character development, responsible leadership, service, and global collaboration.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a youth movement's landing page, confident and warm
-   IDEA follow the person's own mockup: deep teal + gold, mountains, a flag at the summit
-   PICTURE hero photo supplied by surya (youth on a hill at sunrise); vector illustrations elsewhere
-   COLOUR deep teal #0d3a42 ground, gold #f2b232, warm white; value tints green/blue/gold/violet
-   TYPE Montserrat 800 + Inter
-   LAYOUT laptop: title left over the scene, flag right; phone: stacked, scene behind */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f24);--soft:light-dark(#f3f6f6,#10292f);--ink:light-dark(#0f2a30,#e8f0f0);--mute:light-dark(#4b6268,#a9bcc0);--line:light-dark(#dbe4e5,#23434a);--teal:#0d3a42;--teal2:#14525b;--gold:#f2b232;--card:light-dark(#ffffff,#13323a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--navy:#1d3b61;--navy2:#132a47;--green:#09a896;--green2:#078a7b;--gold:#f5b324;--ink:#1b2733;--mute:#55636f;--line:#e3e8ea;--soft:#f4f7f6;--bg:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.brand b{font-family:Montserrat,system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;margin:0;letter-spacing:-.01em;line-height:1.12}
 a{color:inherit}
+img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.band{padding-block:clamp(36px,5vw,72px)}
-.kick{font:700 13px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2);margin:0 0 8px}
-:root[data-theme=dark] .kick{color:var(--gold)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kick{color:var(--gold)}}
-h2{font-size:clamp(26px,3.2vw,36px);line-height:1.12}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:8px;font:700 15px Montserrat,sans-serif;text-decoration:none;white-space:nowrap;border:2px solid transparent;transition:transform .15s}
+.band{padding-block:clamp(56px,7vw,104px)}
+.kick{font:700 13px/1.2 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green2);margin:0 0 12px}
+h2{font-size:clamp(30px,3.6vw,46px);color:var(--navy)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;white-space:nowrap;border:2px solid transparent;transition:background .2s,color .2s,transform .2s}
 .btn:hover{transform:translateY(-2px)}
-.gold{background:var(--gold);color:#1d1600}
-.ghost{border-color:#fff;color:#fff}
-.more{font:700 15px Montserrat,sans-serif;color:var(--teal2);text-decoration:none}
-:root[data-theme=dark] .more{color:var(--gold)}
-/* nav */
-header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff}
-.nav{display:flex;align-items:center;gap:24px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.brand b{font-size:20px;font-weight:800;display:block;line-height:1}
-.brand small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-.links a{text-decoration:none;font-size:14px;font-weight:500;padding:6px 0;opacity:.9}
-.links a.on,.links a:hover{opacity:1;box-shadow:inset 0 -2px var(--gold)}
-#menu{display:none;background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;height:40px;padding:0 12px;font:600 14px Inter}
-@media(max-width:980px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--teal);padding:8px max(5vw,16px) 16px}.links.open{display:flex}.links a{display:block;padding:12px 0}#menu{display:block}.nav .btn{display:none}}
+.gold{background:var(--gold);color:#1b1400}
+.gold:hover{background:#ffc43f}
+.line{border-color:currentColor}
+.link{font:700 15px Montserrat,sans-serif;color:var(--green2);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.link:hover{text-decoration:underline}
+/* utility + header */
+.util{background:var(--navy2);color:#d6e2ee;font-size:13px}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:8px}
+.util a{text-decoration:none;margin-left:20px}
+.util a:hover{color:#fff}
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:84px}
+.brand{margin-right:auto;display:block}
+.brand img{height:58px;width:auto}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font:600 15px Montserrat,sans-serif;color:var(--navy);padding:8px 0;border-bottom:3px solid transparent}
+.links a:hover{border-color:var(--gold)}
+#menu{display:none;background:none;border:1.5px solid var(--navy);color:var(--navy);border-radius:999px;height:42px;padding:0 16px;font:700 14px Montserrat}
+@media(max-width:1040px){.links{display:none;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;background:#fff;padding:8px max(5vw,16px) 20px;box-shadow:0 12px 20px #0002}.links.open{display:flex}.links a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}#menu{display:block}.nav>.btn{display:none}}
+@media(max-width:600px){.util{display:none}.nav{height:70px}.brand img{height:46px}.links{top:70px}}
 /* hero */
-.hero{position:relative;color:#fff;background:#0d3a42;overflow:hidden}
-.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d3a42f0 0%,#0d3a42c0 32%,#0d3a4240 55%,#0d3a4200 70%)}
-
-.hero .wrap{z-index:1}
-@media(max-width:800px){.hero::after{display:none}.heroimg{position:static;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(0deg,transparent,#000 25%);mask-image:linear-gradient(0deg,transparent,#000 25%)}.hero .wrap{min-height:0;padding-block:8px 40px}}
-.hero .wrap{position:relative;min-height:clamp(440px,42vw,580px);display:flex;flex-direction:column;justify-content:center;padding-block:40px}
+.hero{position:relative;min-height:min(82svh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--navy2);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d1f33e6 0%,#0d1f3399 35%,#0d1f3300 65%),linear-gradient(90deg,#0d1f33b0,#0d1f3300 60%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:clamp(48px,8vw,96px)}
 .hero .kick{color:var(--gold)}
-.hero h1{font-size:clamp(32px,3.8vw,48px);font-weight:900;line-height:1.04;text-transform:uppercase;max-width:20ch}
-.hero h1 span{color:var(--gold);display:block}
-.hero p{font-size:clamp(16px,1.5vw,18px);max-width:40ch;margin:18px 0 28px;color:#e6f0f0}
+.hero h1{font-size:clamp(38px,6vw,76px);font-weight:800;max-width:15ch;line-height:1.02}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:48ch;margin:20px 0 30px;color:#e9f0f5}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
-.phnote{position:absolute;right:16px;bottom:12px;font-size:12px;background:#0008;color:#fff;padding:4px 10px;border-radius:20px}
+.hero .line{color:#fff}
 /* pillars */
-.pillars{background:var(--soft);border-bottom:1px solid var(--line)}
-.pillars ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.pillars li{display:flex;align-items:center;justify-content:center;gap:12px;font:700 15px/1.2 Montserrat,sans-serif;color:var(--teal2);padding:8px 12px}
-:root[data-theme=dark] .pillars li{color:#cfe3e5}
-.pillars li+li{border-left:1px solid var(--line)}
-.pillars svg{width:36px;height:36px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6}
-@media(max-width:720px){.pillars ul{grid-template-columns:1fr 1fr}.pillars li{justify-content:flex-start}.pillars li:nth-child(3){border-left:0}}
+.pillars{background:var(--navy);color:#fff}
+.pillars ul{list-style:none;margin:0;padding-block:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pillars li{display:flex;align-items:center;gap:14px;font:700 16px/1.25 Montserrat,sans-serif}
+.pillars svg{width:40px;height:40px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.7}
+@media(max-width:800px){.pillars ul{grid-template-columns:1fr 1fr;gap:20px}}
 /* about */
-.about{display:grid;grid-template-columns:1.15fr 1fr 1.3fr;gap:0}
-.about>div{padding:0 28px}.about>div:first-child{padding-left:0}.about>div+div{border-left:1px solid var(--line)}
-.about h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
-.about h3{font-size:19px;color:var(--teal2);display:flex;gap:10px;align-items:center;margin-bottom:12px}
-:root[data-theme=dark] .about h3{color:var(--gold)}
-.about p{color:var(--mute);margin:0 0 14px}
-.checks{list-style:none;padding:0;margin:0}
-.checks li{padding-left:26px;position:relative;margin-bottom:9px;color:var(--mute);font-size:15px}
-.checks li::before{content:"";position:absolute;left:2px;top:6px;width:10px;height:6px;border:solid #2f8a4e;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
-@media(max-width:900px){.about{grid-template-columns:1fr;gap:28px}.about>div{padding:0}.about>div+div{border-left:0;border-top:1px solid var(--line);padding-top:24px}}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+.about h2{margin-bottom:20px}
+.vm{display:grid;gap:20px}
+.vm>div{background:var(--soft);border-radius:18px;padding:28px}
+.vm h3{font-size:20px;color:var(--navy);margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.vm h3 svg{width:26px;height:26px;stroke:var(--green2);fill:none;stroke-width:2}
+.vm p{margin:0;color:var(--mute)}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checks li{padding-left:30px;position:relative;color:var(--mute);font-size:16px}
+.checks li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border:solid var(--green);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
 /* values */
-.vt{display:flex;align-items:center;gap:18px;margin-bottom:26px}
-.vt::before,.vt::after{content:"";flex:1;height:1px;background:var(--line)}
-.vt h2{font-size:clamp(18px,2vw,22px);letter-spacing:.14em;color:var(--teal2);white-space:nowrap}
-:root[data-theme=dark] .vt h2{color:var(--gold)}
-.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.val{display:flex;gap:16px;padding:20px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
-.val b{flex:none;width:52px;height:52px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font:900 30px Montserrat}
-.val h3{font-size:17px;color:var(--c);margin-bottom:4px;letter-spacing:.02em}
-:root[data-theme=dark] .val h3{color:color-mix(in srgb,var(--c) 55%,#fff)}
-.val p{margin:0;font-size:14px;color:var(--mute)}
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.val{border-top:5px solid var(--c);background:#fff;border-radius:0 0 16px 16px;padding:26px 24px;box-shadow:0 1px 0 var(--line),0 10px 30px #1d3b6110}
+.val b{display:block;font:800 54px/1 Montserrat;color:var(--c);margin-bottom:14px}
+.val h3{font-size:18px;color:var(--navy);margin-bottom:8px;letter-spacing:.04em}
+.val p{margin:0;font-size:15px;color:var(--mute)}
 @media(max-width:1000px){.values{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.values{grid-template-columns:1fr}}
-/* photo placeholders */
-.ph{display:block;width:100%;object-fit:cover;background:var(--soft)}
-/* programs */
-.progs{display:grid;grid-template-columns:1fr 3.4fr;gap:32px;align-items:center}
-.progs p{color:var(--mute)}
-.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 6px #0f2a3010}
-.pc .ph{aspect-ratio:4/3}
-.pc div.t{padding:14px}
-.pc h3{font-size:16px;margin-bottom:4px}
-.pc p{margin:0;font-size:14px}
-@media(max-width:1000px){.progs{grid-template-columns:1fr}.pcards{grid-template-columns:1fr 1fr}}
-/* activities + pubs */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.duo>section+section{border-left:1px solid var(--line);padding-left:40px}
-.duo h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:18px}
-.car{display:flex;align-items:center;gap:8px}
-.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1}
-.track::-webkit-scrollbar{display:none}
-.act{flex:0 0 calc((100% - 24px)/3);scroll-snap-align:start}
-.act .ph{aspect-ratio:4/3;border-radius:8px}
-.act h3{font-size:14px;margin-top:8px}
-.act small{color:var(--mute);font-size:13px}
-.arrow{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
-.pubs{display:grid;grid-template-columns:1fr;gap:14px}
-.pub{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:14px}
-.book{flex:none;width:90px;height:auto;align-self:flex-start;object-fit:contain;border-radius:4px;box-shadow:2px 3px 8px #0003}
-.pub h3{font-size:16px;margin-bottom:4px}
-.pub p{margin:0 0 10px;font-size:14px;color:var(--mute)}
-.pill{display:inline-block;border:1.5px solid var(--teal2);color:var(--teal2);border-radius:20px;padding:5px 12px;font:700 12px Montserrat;text-decoration:none}
-:root[data-theme=dark] .pill{border-color:var(--gold);color:var(--gold)}
-.pub.j{background:var(--soft);flex-direction:column;gap:6px}
-.pub.j p{margin:0}
-.ptypes{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.ptypes li{font:600 12.5px Inter,sans-serif;color:var(--teal2);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 10px;white-space:nowrap}
-@media(max-width:1000px){.duo{grid-template-columns:1fr}.duo>section+section{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}}
-@media(max-width:560px){.act{flex-basis:70%}.pubs{grid-template-columns:1fr}}
+@media(max-width:540px){.values{grid-template-columns:1fr}}
+/* section head */
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px}
+.shead p{margin:12px 0 0}
+/* programs: calm white cards, small photo */
+.progs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.pc{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 14px 24px;color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .2s}
+.pc:hover{box-shadow:0 14px 30px #1d3b6114;transform:translateY(-3px)}
+.pc img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block}
+.pc div{padding:18px 8px 0}
+.pc h3{font-size:20px;margin-bottom:8px;color:var(--navy)}
+.pc p{margin:0;font-size:15px;line-height:1.5;color:var(--muted,#5a6878)}
+@media(max-width:1000px){.progs{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.progs{grid-template-columns:1fr}}
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.st img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+.st small{display:inline-block;margin:16px 0 8px;font:700 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--green2)}
+.st h3{font-size:22px;color:var(--navy)}
+@media(max-width:860px){.stories{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stories{grid-template-columns:1fr}}
+/* publications */
+.pub{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,64px);align-items:center;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px)}
+.pub>img{width:clamp(160px,20vw,240px);border-radius:6px;box-shadow:0 20px 40px #0006}
+.pub .kick{color:var(--gold)}
+.pub h2{color:#fff;margin-bottom:12px}
+.pub p{color:#d4e0ec;margin:0 0 22px;max-width:56ch}
+.chips{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid #ffffff40;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+@media(max-width:720px){.pub{grid-template-columns:1fr}.pub>img{width:180px}}
 /* sdgs */
-.sdg{background:var(--soft);position:relative;overflow:hidden}
-.sdg .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
-.sdg p{color:var(--mute);margin:10px 0 0}
+.sdg{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.tile{aspect-ratio:1;border-radius:6px;color:#fff;padding:7px;display:grid;grid-template-rows:auto auto 1fr;gap:3px;align-items:start}
-.tile b{font:900 clamp(18px,2.2vw,26px)/1 Montserrat}
-.tile span{font:700 clamp(6.5px,.6vw,7.5px)/1.15 Montserrat;text-transform:uppercase}
-.tile svg{width:52%;height:auto;justify-self:center;align-self:center;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:600px){.tile span{display:none}.tile svg{width:70%}}
-@media(max-width:900px){.sdg .wrap{grid-template-columns:1fr}}
-/* closing cta */
-.final{position:relative;color:#fff;background:#2a1d2a;overflow:hidden}
-.final{background:#2a1a18}
-.ctaimg{position:absolute;top:0;right:0;height:100%;width:55%;object-fit:cover;object-position:50% 45%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
-
-.final .wrap{z-index:1}
-.final .wrap>div{max-width:min(640px,60%)}
-@media(max-width:800px){.final .wrap>div{max-width:none}}
-@media(max-width:800px){.ctaimg{position:static;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(0deg,transparent,#000 25%);mask-image:linear-gradient(0deg,transparent,#000 25%)}.final .wrap{padding-block:8px 40px}}
-.final .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-block:clamp(48px,7vw,88px)}
-.final h2{font-size:clamp(22px,2.6vw,32px);font-weight:900;text-transform:uppercase;line-height:1.1}
-.final h2 span{display:block;color:var(--gold);text-transform:none}
-.final p{max-width:52ch;color:#f1e6dc;margin:12px 0 0}
+.tile{aspect-ratio:1;border-radius:10px;color:#fff;padding:9px;display:grid;grid-template-rows:auto auto 1fr;gap:3px}
+.tile b{font:800 clamp(20px,2.2vw,28px)/1 Montserrat}
+.tile span{font:700 clamp(7px,.62vw,8.5px)/1.15 Montserrat;text-transform:uppercase}
+.tile svg{width:50%;height:auto;justify-self:center;align-self:center;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.sdg{grid-template-columns:1fr}}
+@media(max-width:600px){.tile span{display:none}.tile svg{width:64%}}
+/* join */
+.join{position:relative;color:#fff;min-height:460px;display:flex;align-items:center;background:#24150f;overflow:hidden}
+.join>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.join::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a0f0ae8 0%,#1a0f0ab0 45%,#1a0f0a10 80%)}
+.join .wrap{position:relative;z-index:1;width:100%}
+.join h2{color:#fff;max-width:18ch}
+.join h2 span{color:var(--gold)}
+.join p{max-width:50ch;color:#f1e6dc;margin:18px 0 30px}
+@media(max-width:700px){.join::after{background:#1a0f0acc}}
 /* footer */
-footer{background:var(--teal);color:#d8e6e7;font-size:14px}
-.fr{display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-block:26px;border-bottom:1px solid #ffffff22}
-.fr .brand{margin-right:24px;color:#fff}
-.fr .brand small{color:var(--gold);text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
-.fl{display:flex;flex-wrap:wrap;gap:18px;list-style:none;margin:0 auto 0 0;padding:0}
-.fl a{text-decoration:none}
-.soc{display:flex;gap:14px}
-.soc a{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#ffffff14;font:700 12px Inter;text-decoration:none}
-.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:16px;font-size:13px;opacity:.85}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-block:64px 40px}
+.fgrid img{height:64px;width:auto;margin-bottom:16px}
+.fgrid h4{font:700 14px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:6px 0 14px}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fgrid a{text-decoration:none}
+.fgrid a:hover{color:#fff;text-decoration:underline}
+.soc{display:flex;gap:10px;margin-top:18px}
+.soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font:700 12px Inter}
+.fb{border-top:1px solid #ffffff1f;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px;font-size:13px}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+</head>
+<body>
+
+<div class="util"><div class="wrap"><span>A Global Youth Movement</span><span><a href="#publications">Publications</a><a href="#sdgs">Global Network</a><a href="#join">Contact</a></span></div></div>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="RISE GLOBAL home">
-      <svg width="34" height="40" viewBox="0 0 34 40"><path d="M17 2C9 10 6 18 10 27c2 4 6 7 11 8-6-4-8-11-5-18 1-4 3-8 1-15z" fill="#f2b232"/><path d="M26 10c-3 6-2 12 1 16 2 3 2 8-2 11 6-2 9-8 7-14-1-5-4-8-6-13z" fill="#f7cf73"/></svg>
-      <span><b>RISE GLOBAL</b><small>A Global Youth Movement</small></span>
-    </a>
+    <a class="brand" href="#top" aria-label="RISE GLOBAL home"><img src="img/logo.svg" alt="RISE GLOBAL"></a>
     <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
     <ul class="links" id="links">
-      <li><a class="on" href="#top">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#programs">Our Programs</a></li>
       <li><a href="#activities">Activities</a></li>
@@ -179,12 +164,12 @@ footer{background:var(--teal);color:#d8e6e7;font-size:14px}
 </header>
 
 <section class="hero" id="top">
-  <img class="heroimg" src="img/hero.jpg" alt="City skyline at sunrise seen from a hill">
+  <img src="img/hero.jpg" alt="City skyline at sunrise seen from a hill">
   <div class="wrap">
     <p class="kick">A Global Youth Movement</p>
     <h1>Build character. <span>Rise to lead.</span> Act for humanity.</h1>
     <p>Empowering young people to develop strong character, lead with purpose, serve their communities, and contribute to a better world.</p>
-    <div class="cta"><a class="btn gold" href="#join">Join the Movement →</a><a class="btn ghost" href="#about">▶ Watch Our Story</a></div>
+    <div class="cta"><a class="btn gold" href="#join">Join the Movement →</a><a class="btn line" href="#about">Our Story</a></div>
   </div>
 </section>
 
@@ -201,129 +186,118 @@ footer{background:var(--teal);color:#d8e6e7;font-size:14px}
   <div class="wrap about">
     <div>
       <p class="kick">About RISE GLOBAL</p>
-      <h2>A Youth Movement for Character, Leadership, and Global Impact.</h2>
-      <p>RISE GLOBAL is a youth-driven movement dedicated to character development, responsible leadership, service, and global collaboration.</p>
-      <a class="more" href="#programs">Learn More →</a>
+      <h2>A youth movement for character, leadership, and global impact.</h2>
+      <p class="lead">RISE GLOBAL is a youth-driven movement dedicated to character development, responsible leadership, service, and global collaboration.</p>
+      <a class="link" href="#programs">See what we do →</a>
     </div>
-    <div>
-      <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Our Vision</h3>
-      <p>To cultivate a generation of young people with strong character, responsible leadership, and a commitment to serving their nations and humanity.</p>
-    </div>
-    <div>
-      <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l9-9M17 3h4v4"/></svg>Our Mission</h3>
-      <ul class="checks">
-        <li>Strengthen character, integrity, discipline, and resilience.</li>
-        <li>Empower youth with leadership skills and meaningful experiences.</li>
-        <li>Nurture patriotism and responsible global citizenship.</li>
-        <li>Connect young people across cultures and nations.</li>
-        <li>Transform ideas and values into meaningful and sustainable impact.</li>
-      </ul>
+    <div class="vm">
+      <div>
+        <h3><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Our Vision</h3>
+        <p>To cultivate a generation of young people with strong character, responsible leadership, and a commitment to serving their nations and humanity.</p>
+      </div>
+      <div>
+        <h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l9-9M17 3h4v4"/></svg>Our Mission</h3>
+        <ul class="checks">
+          <li>Strengthen character, integrity, discipline, and resilience.</li>
+          <li>Empower youth with leadership skills and meaningful experiences.</li>
+          <li>Nurture patriotism and responsible global citizenship.</li>
+          <li>Connect young people across cultures and nations.</li>
+          <li>Transform ideas and values into meaningful and sustainable impact.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band" style="background:var(--soft)">
   <div class="wrap">
-    <div class="vt"><h2>OUR CORE VALUES: RISE</h2></div>
+    <p class="kick">Our Core Values</p>
+    <h2>What RISE stands for.</h2>
     <div class="values">
-      <div class="val" style="--c:#3a8a4f"><b>R</b><div><h3>RESILIENCE</h3><p>The courage to overcome challenges and remain steadfast in our purpose.</p></div></div>
-      <div class="val" style="--c:#2f6fb0"><b>I</b><div><h3>INTEGRITY</h3><p>The commitment to honesty, discipline, responsibility, and principled action.</p></div></div>
-      <div class="val" style="--c:#c48a1c"><b>S</b><div><h3>SERVICE</h3><p>The willingness to contribute to our communities, nations, and humanity.</p></div></div>
-      <div class="val" style="--c:#7656b0"><b>E</b><div><h3>EMPOWERMENT</h3><p>The commitment to develop ourselves and empower others to reach their potential.</p></div></div>
+      <div class="val" style="--c:#09a896"><b>R</b><h3>RESILIENCE</h3><p>The courage to overcome challenges and remain steadfast in our purpose.</p></div>
+      <div class="val" style="--c:#1d3b61"><b>I</b><h3>INTEGRITY</h3><p>The commitment to honesty, discipline, responsibility, and principled action.</p></div>
+      <div class="val" style="--c:#e0a10f"><b>S</b><h3>SERVICE</h3><p>The willingness to contribute to our communities, nations, and humanity.</p></div>
+      <div class="val" style="--c:#6a4fb0"><b>E</b><h3>EMPOWERMENT</h3><p>The commitment to develop ourselves and empower others to reach their potential.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="programs" style="background:var(--soft)">
-  <div class="wrap progs">
-    <div>
-      <p class="kick">Our Programs</p>
-      <h2>Turning Character Into Action.</h2>
-      <p>A series of programs and initiatives to develop character, leadership, service, and real impact.</p>
-      <a class="more" href="#activities">Explore Programs →</a>
-    </div>
-    <div class="pcards" id="pcards"></div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap duo">
-    <section id="activities">
-      <p class="kick">Latest Activities</p>
-      <h2>Ideas. People. Experiences.</h2>
-      <div class="car">
-        <button class="arrow" id="prev" aria-label="Previous">‹</button>
-        <div class="track" id="track" tabindex="0"></div>
-        <button class="arrow" id="next" aria-label="Next">›</button>
-      </div>
-    </section>
-    <section id="publications">
-      <p class="kick">Publications</p>
-      <h2>Ideas That Move the World Forward.</h2>
-      <div class="pubs">
-        <div class="pub">
-          <img class="book" src="img/book.jpg" alt="NIRANTARA: Journal of Sustainable Futures, cover">
-          <div><h3>NIRANTARA</h3><p>Research, ideas, and community engagement.</p><a class="pill" href="https://dhsjournal.id/index.php/index/en" target="_blank" rel="noopener">Explore Publications →</a></div>
-        </div>
-        <div class="pub j">
-          <h3 style="display:flex;gap:8px;align-items:center"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2-3-2-6-3-10-2z"/><path d="M12 5v14"/></svg>Publication Types</h3>
-          <p>Ways RISE GLOBAL shares research, ideas, and youth voices:</p>
-          <ul class="ptypes">
-            <li>Scientific journals</li><li>Conference proceedings</li><li>Books &amp; monographs</li><li>Policy briefs</li><li>Research reports</li><li>Articles &amp; opinion</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </div>
-</section>
-
-<section class="band sdg" id="sdgs">
+<section class="band" id="programs">
   <div class="wrap">
+    <div class="shead">
+      <div><p class="kick">Our Programs</p><h2>Turning character into action.</h2><p class="lead">A series of programs and initiatives to develop character, leadership, service, and real impact.</p></div>
+    </div>
+    <div class="progs">
+      <a class="pc" href="#activities"><img src="img/prog1.jpg" alt="Leadership forum with young people" loading="lazy"><div><h3>RISE Leadership</h3><p>Character-based leadership development, training, and mentoring.</p></div></a>
+      <a class="pc" href="#activities"><img src="img/prog2.jpg" alt="Volunteers working on a community garden" loading="lazy"><div><h3>RISE in Action</h3><p>Community service, volunteering, and SDG-driven projects.</p></div></a>
+      <a class="pc" href="#activities"><img src="img/prog3.jpg" alt="Youth delegates at a global summit" loading="lazy"><div><h3>RISE Global Dialogue</h3><p>Forums, discussions, and international exchange on global challenges.</p></div></a>
+      <a class="pc" href="#activities"><img src="img/prog4.jpg" alt="Young innovators working together" loading="lazy"><div><h3>RISE Innovation</h3><p>Innovation, creativity, and solutions for societal needs.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="activities" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="shead"><div><p class="kick">Latest Activities</p><h2>Ideas. People. Experiences.</h2></div></div>
+    <div class="stories">
+      <article class="st"><img src="img/act1.jpg" alt="Youth Leadership Camp team challenge" loading="lazy"><small>Jan 2026</small><h3>Leadership Camp</h3></article>
+      <article class="st"><img src="img/act2.jpg" alt="Community clean-up action" loading="lazy"><small>Dec 2025</small><h3>Community Action</h3></article>
+      <article class="st"><img src="img/act3.jpg" alt="Global Youth Sustainability Summit" loading="lazy"><small>Nov 2025</small><h3>Global Youth Summit</h3></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <div class="wrap">
+    <div class="pub">
+      <img src="img/book.jpg" alt="NIRANTARA: Journal of Sustainable Futures, cover">
+      <div>
+        <p class="kick">Publications</p>
+        <h2>Ideas that move the world forward.</h2>
+        <p><b>NIRANTARA</b> shares research, ideas, and community engagement. RISE GLOBAL publishes research and youth voices through:</p>
+        <ul class="chips"><li>Scientific journals</li><li>Conference proceedings</li><li>Books &amp; monographs</li><li>Policy briefs</li><li>Research reports</li><li>Articles &amp; opinion</li></ul>
+        <a class="btn gold" href="https://dhsjournal.id/index.php/index/en" target="_blank" rel="noopener">Explore Publications →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sdgs" style="padding-top:0">
+  <div class="wrap sdg">
     <div>
       <p class="kick">Our Commitment to the SDGs</p>
-      <h2>Contributing to a Better World.</h2>
-      <p>We support the spirit of the Sustainable Development Goals through youth empowerment, education, community development, environmental responsibility, innovation, peace, and partnership.</p>
+      <h2>Contributing to a better world.</h2>
+      <p class="lead">We support the spirit of the Sustainable Development Goals through youth empowerment, education, community development, environmental responsibility, innovation, peace, and partnership.</p>
     </div>
     <div class="tiles" id="tiles"></div>
   </div>
 </section>
 
-<section class="final" id="join">
-  <img class="ctaimg" src="img/cta.jpg" alt="">
+<section class="join" id="join">
+  <img src="img/cta.jpg" alt="">
   <div class="wrap">
-    <div>
-      <h2>The future is not built by observers. <span>It is built by those who rise and act.</span></h2>
-      <p>Be part of a generation that develops character, leads with purpose, serves with commitment, and creates meaningful impact.</p>
-    </div>
+    <h2>The future is not built by observers. <span>It is built by those who rise and act.</span></h2>
+    <p>Be part of a generation that develops character, leads with purpose, serves with commitment, and creates meaningful impact.</p>
     <a class="btn gold" href="#top">Join RISE GLOBAL →</a>
   </div>
 </section>
 
 <footer>
-  <div class="wrap fr">
-    <a class="brand" href="#top"><svg width="30" height="36" viewBox="0 0 34 40"><path d="M17 2C9 10 6 18 10 27c2 4 6 7 11 8-6-4-8-11-5-18 1-4 3-8 1-15z" fill="#f2b232"/><path d="M26 10c-3 6-2 12 1 16 2 3 2 8-2 11 6-2 9-8 7-14-1-5-4-8-6-13z" fill="#f7cf73"/></svg><span><b>RISE GLOBAL</b><small>Building Character. Empowering Youth. Serving Humanity.</small></span></a>
-    <ul class="fl"><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#programs">Our Programs</a></li><li><a href="#activities">Activities</a></li><li><a href="#publications">Publications</a></li><li><a href="#sdgs">Global Network</a></li><li><a href="#join">Join Us</a></li></ul>
-    <div class="soc" aria-label="Social media"><a href="#top" title="YouTube">▶</a><a href="#top" title="Instagram">IG</a><a href="#top" title="LinkedIn">in</a><a href="#top" title="Website">🌐</a></div>
+  <div class="wrap fgrid">
+    <div>
+      <img src="img/logo-white.svg" alt="RISE GLOBAL">
+      <p>Building Character. Empowering Youth. Serving Humanity.</p>
+      <div class="soc" aria-label="Social media"><a href="#top" title="YouTube">▶</a><a href="#top" title="Instagram">IG</a><a href="#top" title="LinkedIn">in</a></div>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#programs">Our Programs</a></li><li><a href="#activities">Activities</a></li></ul></div>
+    <div><h4>Learn</h4><ul><li><a href="#publications">Publications</a></li><li><a href="https://dhsjournal.id/index.php/index/en" target="_blank" rel="noopener">DHS Journal</a></li><li><a href="#sdgs">Global Network</a></li></ul></div>
+    <div><h4>Get Involved</h4><ul><li><a href="#join">Join Us</a></li><li><a href="#programs">Programs</a></li></ul></div>
   </div>
   <div class="wrap fb"><span>Institutional support: PT Global Digital Sains Tekno</span><span>© 2026 RISE GLOBAL. All rights reserved.</span></div>
 </footer>
 
 <script>
 {
-const scene=(src,alt,ext='svg')=>`<img class="ph" src="img/${src}.${ext}" alt="${alt}" loading="lazy">`;
-const progs=[
- ['RISE Leadership','Character-based leadership development, training, and mentoring.','prog1'],
- ['RISE in Action','Community service, volunteering, and SDG-driven projects.','prog2'],
- ['RISE Global Dialogue','Forums, discussions, and international exchange on global challenges.','prog3'],
- ['RISE Innovation','Innovation, creativity, and solutions for societal needs.','prog4']];
-document.getElementById('pcards').innerHTML=progs.map(p=>`<article class="pc">${scene(p[2],p[0],'jpg')}<div class="t"><h3>${p[0]}</h3><p>${p[1]}</p></div></article>`).join('');
-const acts=[['Leadership Camp','Jan 2026','act1'],['Community Action','Dec 2025','act2'],['Global Youth Summit','Nov 2025','act3']];
-const track=document.getElementById('track');
-track.innerHTML=acts.map(a=>`<article class="act">${scene(a[2],a[0],'jpg')}<h3>${a[0]}</h3><small>${a[1]}</small></article>`).join('');
-const step=d=>track.scrollBy({left:d*track.clientWidth*.7,behavior:'smooth'});
-document.getElementById('prev').onclick=()=>step(-1);
-document.getElementById('next').onclick=()=>step(1);
-track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 const ico={
 4:'<path d="M5 14q9.5-5 19 1q9.5-6 19-1v22q-9.5-5-19 1q-9.5-6-19-1z"/><path d="M24 15v22"/><path d="M34 4l4 4-9 9-5 1 1-5z" fill="#fff"/>',
 8:'<rect x="7" y="30" width="7" height="12" fill="#fff" stroke="none"/><rect x="18" y="24" width="7" height="18" fill="#fff" stroke="none"/><rect x="29" y="18" width="7" height="24" fill="#fff" stroke="none"/><path d="M5 24l11-9 8 5 16-13"/><path d="M33 6h7v7"/>',
@@ -337,3 +311,5 @@ btn.onclick=()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-e
 links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 }
 </script>
+</body>
+</html>
