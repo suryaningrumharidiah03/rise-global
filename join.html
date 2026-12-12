@@ -194,7 +194,8 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 <script>
 {
 /* Paste the Google Form link(s) here. One form for all three roles is fine. */
-const FORMS={volunteer:'',partner:'',contributor:''};
+const F='https://forms.gle/Bdmj8Cvg9FTJsW8a8';
+const FORMS={volunteer:F,partner:F,contributor:F};
 const btn=document.getElementById('menu'),links=document.getElementById('links');
 btn.onclick=()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)};
 document.querySelectorAll('[data-form]').forEach(a=>{
