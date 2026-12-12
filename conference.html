@@ -99,11 +99,12 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 @media(max-width:860px){.intro{grid-template-columns:1fr}}
 .tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px;counter-reset:t}
 .tr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px;counter-increment:t;position:relative}
-.tr::before{content:"Sub-conference " counter(t);display:inline-block;font:700 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.tr::before{content:"Conference " counter(t);display:inline-block;font:700 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:999px;padding:5px 12px;margin-bottom:16px}
 .tr svg{position:absolute;top:22px;right:22px;width:34px;height:34px;stroke:var(--c);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tr h3{font-size:20px;color:var(--navy);margin-bottom:10px;padding-right:36px}
 .tr p{color:var(--mute);font-size:15.5px;margin:0}
 .tr .sc{font:700 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.tr .cd{margin:14px 0 0;font:600 14px Montserrat,sans-serif;color:var(--mute)}.tr .cd b{color:var(--c)}
 .scope{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .scope li{position:relative;padding-left:16px;font-size:14.5px;color:var(--ink);line-height:1.4}
 .scope li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--c)}
@@ -115,7 +116,7 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 @media(max-width:860px){.who{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.who{grid-template-columns:1fr}}
 .reg{background:var(--navy);color:#fff;border-radius:22px;padding:clamp(28px,4.5vw,56px);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
-.reg h2{color:#fff}
+.reg h2{color:#fff;font-size:clamp(26px,3vw,38px)}
 .reg .kick{color:var(--gold)}
 .reg p{color:#c8d6e4;margin:14px 0 0}
 .reg ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -147,14 +148,14 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 <main>
 <section class="chero">
   <div class="wrap">
-    <p class="kick">RISE GLOBAL Youth Conference 2027 · Call for Papers</p>
+    <p class="kick">RISE GLOBAL Youth Conference Series 2027 · Call for Papers</p>
     <h1>Rising Together: <span>Youth, Innovation and Sustainable Impact</span> for a Shared Future</h1>
-    <p class="tag">Six tracks. One generation. A shared future.</p>
-    <p class="lead">A fully online gathering of young leaders, researchers, entrepreneurs and communities from around the world to share ideas, publish research and turn knowledge into action for the Sustainable Development Goals.</p>
-    <div class="cta"><a class="btn gold" href="#register">Registration info →</a><a class="btn line" href="#tracks">See the 6 sub-conferences</a></div>
+    <p class="tag">Six conferences in one year. One generation. A shared future.</p>
+    <p class="lead">A series of six fully online conferences in 2027, one for each topic. Each brings together young leaders, researchers, entrepreneurs and communities from around the world to share ideas, publish research and turn knowledge into action for the Sustainable Development Goals.</p>
+    <div class="cta"><a class="btn gold" href="#register">Conference 1 dates →</a><a class="btn line" href="#tracks">See all 6 conferences</a></div>
     <div class="facts">
-      <div class="fact"><small>Date</small><b>25 February 2027</b></div>
-      <div class="fact"><small>Venue</small><b>Online</b></div>
+      <div class="fact"><small>Series</small><b>6 conferences in 2027</b></div>
+      <div class="fact"><small>Next conference</small><b>25 February 2027</b></div>
       <div class="fact"><small>Format</small><b>Fully online</b></div>
       <div class="fact"><small>Registration</small><b>Opening soon</b></div>
     </div>
@@ -168,25 +169,25 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
       <h2>Where ideas meet action.</h2>
     </div>
     <div>
-      <p>The RISE GLOBAL Conference brings our core values of Resilience, Integrity, Service and Empowerment into one forum. It connects young people with academics, practitioners, small businesses and partner institutions across countries.</p>
-      <p>Join from anywhere in the world. Participants can present papers online, join virtual panel discussions and workshops, and build networks for collaboration. Selected papers may be considered for publication in conference proceedings and partner journals.</p>
-      <a class="link" href="#tracks">Explore the sub-conferences →</a>
+      <p>The RISE GLOBAL Youth Conference brings our core values of Resilience, Integrity, Service and Empowerment into one forum, held as six conferences throughout 2027. It connects young people with academics, practitioners, small businesses and partner institutions across countries.</p>
+      <p>Each conference focuses on one topic and is fully online, so you can join from anywhere in the world. Participants can present papers online, join virtual panel discussions and workshops, and build networks for collaboration. Selected papers may be considered for publication in conference proceedings and partner journals.</p>
+      <a class="link" href="#tracks">Explore the six conferences →</a>
     </div>
   </div>
 </section>
 
 <section class="band" id="tracks" style="background:var(--soft)">
   <div class="wrap">
-    <p class="kick">Six sub-conferences</p>
+    <p class="kick">The 2027 conference series</p>
     <h2>Six topics, one shared future.</h2>
-    <p class="lead" style="margin-top:14px">RISE GLOBAL Youth Conference is the main conference. It hosts six sub-conferences, each with its own focus and scope.</p>
+    <p class="lead" style="margin-top:14px">RISE GLOBAL Youth Conference is the main conference. It runs as six conferences throughout 2027, each with its own topic, focus and scope, and its own dates.</p>
     <div class="tracks">
-      <article class="tr" style="--c:#09a896"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5"/><path d="M6 28c0-6 4-10 10-10s10 4 10 10"/></svg><h3>Youth Leadership for Sustainable Development</h3><p>The role of young people in achieving the SDGs, character-based leadership and civic participation.</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>Youth participation in achieving the SDGs</li><li>Character-based and ethical leadership</li><li>Civic engagement and volunteerism</li><li>Youth policy, governance and public participation</li><li>Leadership education and mentoring</li><li>Youth in community and local development</li></ul></article>
-      <article class="tr" style="--c:#2e9d4f"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26C8 14 15 7 27 6c-1 12-8 19-19 20z"/><path d="M8 26l10-10"/></svg><h3>Green Economy and Climate Action</h3><p>Green economy, clean energy, circular solutions and local climate action.</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>Green economy and circular economy</li><li>Renewable and clean energy</li><li>Climate adaptation and mitigation</li><li>Sustainable agriculture and food systems</li><li>Environmental education and behaviour</li><li>Green finance and sustainable consumption</li></ul></article>
-      <article class="tr" style="--c:#e0a10f"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13l3-7h16l3 7"/><path d="M5 13h22v3a3 3 0 0 1-5 2 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-5-2z"/><path d="M7 19v8h18v-8M13 27v-5h6v5"/></svg><h3>Empowering MSMEs for Inclusive Growth</h3><p>Strengthening UMKM, social entrepreneurship and access to finance.</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>UMKM development and competitiveness</li><li>Social entrepreneurship</li><li>Access to finance and fintech</li><li>Digital marketing and e-commerce</li><li>Business feasibility and management</li><li>Women and youth entrepreneurship</li></ul></article>
-      <article class="tr" style="--c:#1d3b61"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M11 27h10M16 21v6M11 14l3 3 6-6"/></svg><h3>Digital Innovation for Social Impact</h3><p>Technology, AI and digital literacy that serve communities.</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>AI for social good</li><li>Digital literacy and inclusion</li><li>E-government and public services</li><li>Data, cybersecurity and digital ethics</li><li>EdTech and HealthTech</li><li>Smart villages and cities</li></ul></article>
-      <article class="tr" style="--c:#6a4fb0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8c4-2 8-2 12 1 4-3 8-3 12-1v17c-4-2-8-2-12 1-4-3-8-3-12-1z"/><path d="M16 9v17"/></svg><h3>Education, Research and Publication for Global Change</h3><p>Research and scientific publication by the young generation.</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>Innovative teaching and learning</li><li>Research methods and academic writing</li><li>Scientific publication and open science</li><li>Character and values education</li><li>Higher education and community engagement</li><li>Research for policy</li></ul></article>
-      <article class="tr" style="--c:#c2553a"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c-4 5-4 17 0 22M16 5c4 5 4 17 0 22"/></svg><h3>Community Resilience and Global Collaboration</h3><p>Community resilience, humanitarian action and cooperation across nations.</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>Disaster risk reduction and resilience</li><li>Humanitarian action and social protection</li><li>Public health and well-being</li><li>Peace, tolerance and intercultural dialogue</li><li>International cooperation and youth diplomacy</li><li>Community empowerment and local wisdom</li></ul></article>
+      <article class="tr" style="--c:#09a896"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5"/><path d="M6 28c0-6 4-10 10-10s10 4 10 10"/></svg><h3>Youth Leadership for Sustainable Development</h3><p>The role of young people in achieving the SDGs, character-based leadership and civic participation.</p><p class="cd"><b>25 February 2027</b> · Online</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>Youth participation in achieving the SDGs</li><li>Character-based and ethical leadership</li><li>Civic engagement and volunteerism</li><li>Youth policy, governance and public participation</li><li>Leadership education and mentoring</li><li>Youth in community and local development</li></ul></article>
+      <article class="tr" style="--c:#2e9d4f"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26C8 14 15 7 27 6c-1 12-8 19-19 20z"/><path d="M8 26l10-10"/></svg><h3>Green Economy and Climate Action</h3><p>Green economy, clean energy, circular solutions and local climate action.</p><p class="cd"><b>Date to be announced</b> · Online</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>Green economy and circular economy</li><li>Renewable and clean energy</li><li>Climate adaptation and mitigation</li><li>Sustainable agriculture and food systems</li><li>Environmental education and behaviour</li><li>Green finance and sustainable consumption</li></ul></article>
+      <article class="tr" style="--c:#e0a10f"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13l3-7h16l3 7"/><path d="M5 13h22v3a3 3 0 0 1-5 2 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-5-2z"/><path d="M7 19v8h18v-8M13 27v-5h6v5"/></svg><h3>Empowering MSMEs for Inclusive Growth</h3><p>Strengthening UMKM, social entrepreneurship and access to finance.</p><p class="cd"><b>Date to be announced</b> · Online</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>UMKM development and competitiveness</li><li>Social entrepreneurship</li><li>Access to finance and fintech</li><li>Digital marketing and e-commerce</li><li>Business feasibility and management</li><li>Women and youth entrepreneurship</li></ul></article>
+      <article class="tr" style="--c:#1d3b61"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M11 27h10M16 21v6M11 14l3 3 6-6"/></svg><h3>Digital Innovation for Social Impact</h3><p>Technology, AI and digital literacy that serve communities.</p><p class="cd"><b>Date to be announced</b> · Online</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>AI for social good</li><li>Digital literacy and inclusion</li><li>E-government and public services</li><li>Data, cybersecurity and digital ethics</li><li>EdTech and HealthTech</li><li>Smart villages and cities</li></ul></article>
+      <article class="tr" style="--c:#6a4fb0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8c4-2 8-2 12 1 4-3 8-3 12-1v17c-4-2-8-2-12 1-4-3-8-3-12-1z"/><path d="M16 9v17"/></svg><h3>Education, Research and Publication for Global Change</h3><p>Research and scientific publication by the young generation.</p><p class="cd"><b>Date to be announced</b> · Online</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>Innovative teaching and learning</li><li>Research methods and academic writing</li><li>Scientific publication and open science</li><li>Character and values education</li><li>Higher education and community engagement</li><li>Research for policy</li></ul></article>
+      <article class="tr" style="--c:#c2553a"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c-4 5-4 17 0 22M16 5c4 5 4 17 0 22"/></svg><h3>Community Resilience and Global Collaboration</h3><p>Community resilience, humanitarian action and cooperation across nations.</p><p class="cd"><b>Date to be announced</b> · Online</p><p class="sc">Focus &amp; scope</p><ul class="scope"><li>Disaster risk reduction and resilience</li><li>Humanitarian action and social protection</li><li>Public health and well-being</li><li>Peace, tolerance and intercultural dialogue</li><li>International cooperation and youth diplomacy</li><li>Community empowerment and local wisdom</li></ul></article>
     </div>
   </div>
 </section>
@@ -207,18 +208,16 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 <section class="band" id="register" style="padding-top:0">
   <div class="wrap"><div class="reg">
     <div>
-      <p class="kick">Call for papers &amp; registration</p>
-      <h2>Important dates.</h2>
-      <p>Fees, the registration link and submission guidelines will be announced here soon. Want to be informed first, or interested in becoming a speaker or partner? Join RISE GLOBAL and we will contact you.</p>
+      <p class="kick">Conference 1 · Call for papers</p>
+      <h2>Youth Leadership for Sustainable Development</h2>
+      <p>These are the important dates for the first conference. Dates for Conferences 2 to 6 will be announced later. Fees, the registration link and submission guidelines will be announced here soon. Want to be informed first, or interested in becoming a speaker or partner? Join RISE GLOBAL and we will contact you.</p>
       <a class="btn gold" href="join.html">Join Us to stay updated →</a>
     </div>
     <ul>
-      <li><span>Call for papers opens</span><b>To be announced</b></li>
       <li><span>Abstract deadline</span><b>10 February 2027</b></li>
       <li><span>Full paper deadline</span><b>15 February 2027</b></li>
       <li><span>Announcement</span><b>20 February 2027</b></li>
-      <li><span>Registration deadline</span><b>To be announced</b></li>
-      <li><span>Online conference day</span><b>25 February 2027</b></li>
+      <li><span>Conference day (online)</span><b>25 February 2027</b></li>
     </ul>
   </div></div>
 </section>
