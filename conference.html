@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conference | RISE GLOBAL</title>
+
+<meta name="description" content="RISE GLOBAL International Youth Conference: theme, six topic tracks, call for papers and registration.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1d3b61;--navy2:#132a47;--green:#09a896;--green2:#078a7b;--gold:#f5b324;--ink:#1b2733;--mute:#55636f;--line:#e3e8ea;--soft:#f4f7f6;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;margin:0;letter-spacing:-.01em;line-height:1.12}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,7vw,104px)}
+.kick{font:700 13px/1.2 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green2);margin:0 0 12px}
+h2{font-size:clamp(30px,3.6vw,46px);color:var(--navy)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;white-space:nowrap;border:2px solid transparent;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:#1b1400}
+.gold:hover{background:#ffc43f}
+.line{border-color:currentColor}
+.link{font:700 15px Montserrat,sans-serif;color:var(--green2);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.link:hover{text-decoration:underline}
+/* utility + header */
+.util{background:var(--navy2);color:#d6e2ee;font-size:13px}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:8px}
+.util a{text-decoration:none;margin-left:20px}
+.util a:hover{color:#fff}
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:84px}
+.brand{margin-right:auto;display:block}
+.brand img{height:58px;width:auto}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font:600 15px Montserrat,sans-serif;color:var(--navy);padding:8px 0;border-bottom:3px solid transparent}
+.links a:hover{border-color:var(--gold)}
+#menu{display:none;background:none;border:1.5px solid var(--navy);color:var(--navy);border-radius:999px;height:42px;padding:0 16px;font:700 14px Montserrat}
+@media(max-width:1040px){.links{display:none;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;background:#fff;padding:8px max(5vw,16px) 20px;box-shadow:0 12px 20px #0002}.links.open{display:flex}.links a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}#menu{display:block}.nav>.btn{display:none}}
+@media(max-width:600px){.util{display:none}.nav{height:70px}.brand img{height:46px}.links{top:70px}}
+/* dropdown */
+.links{align-items:center}
+.dd{position:relative}
+.dd>button{background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;font:600 15px Montserrat,sans-serif;color:var(--navy);padding:8px 0;display:flex;align-items:center;gap:6px}
+.dd>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.dd>button:hover,.dd.on>button{border-color:var(--gold)}
+.sub{list-style:none;margin:0;padding:8px;position:absolute;top:100%;left:-12px;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px #1d3b611f;display:none;z-index:40}
+.dd:hover .sub,.dd:focus-within .sub,.dd.open .sub{display:block}
+.links .sub a{display:block;padding:10px 12px;border:0;border-radius:8px;font-size:14.5px}
+.links .sub a:hover{background:var(--soft)}
+.sub small{display:block;font:400 12.5px Inter,sans-serif;color:var(--mute);margin-top:2px}
+@media(max-width:1040px){.dd>button{display:block;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}.dd>button::after{display:none}.sub{display:block;position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}.links .sub a{padding:12px 0;border-bottom:1px solid var(--line);border-radius:0}}
+
+/* footer */
+footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-block:64px 40px}
+.fgrid img{height:64px;width:auto;margin-bottom:16px}
+.fgrid h4{font:700 14px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:6px 0 14px}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fgrid a{text-decoration:none}
+.fgrid a:hover{color:#fff;text-decoration:underline}
+.soc{display:flex;gap:10px;margin-top:18px}
+.soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font:700 12px Inter}
+.fb{border-top:1px solid #ffffff1f;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px;font-size:13px}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* page */
+.links a.on{border-color:var(--gold)}
+.phero{background:var(--soft);border-bottom:1px solid var(--line)}
+.phero .wrap{padding-block:clamp(40px,6vw,80px)}
+.phero h1{font-size:clamp(34px,4.6vw,58px);color:var(--navy);max-width:20ch}
+.phero h1 span{color:var(--green2)}
+.phero .lead{margin:18px 0 0}
+
+/* conference page */
+.chero{background:linear-gradient(180deg,var(--soft),#fff);border-bottom:1px solid var(--line)}
+.chero .wrap{padding-block:clamp(44px,6.5vw,92px)}
+.chero h1{font-size:clamp(34px,4.8vw,62px);color:var(--navy);max-width:18ch}
+.chero h1 span{color:var(--green2)}
+.chero .tag{font:600 clamp(17px,1.6vw,21px)/1.4 Montserrat,sans-serif;color:var(--ink);margin:18px 0 8px}
+.chero .lead{margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn.line{color:var(--navy)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px)}
+.fact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.fact small{display:block;font:700 12px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.fact b{font:700 17px Montserrat,sans-serif;color:var(--navy)}
+@media(max-width:860px){.facts{grid-template-columns:1fr 1fr}}
+.intro{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,72px);align-items:start}
+.intro p{color:var(--mute);margin:0 0 14px}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px;counter-reset:t}
+.tr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px;counter-increment:t;position:relative}
+.tr::before{content:"Track " counter(t);display:inline-block;font:700 12px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.tr svg{position:absolute;top:22px;right:22px;width:34px;height:34px;stroke:var(--c);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tr h3{font-size:20px;color:var(--navy);margin-bottom:10px;padding-right:36px}
+.tr p{color:var(--mute);font-size:15.5px;margin:0}
+@media(max-width:960px){.tracks{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.tracks{grid-template-columns:1fr}}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px;list-style:none;padding:0}
+.who li{border-left:4px solid var(--gold);padding:6px 0 6px 16px;color:var(--mute);font-size:15.5px}
+.who b{display:block;color:var(--navy);font:700 17px Montserrat,sans-serif;margin-bottom:4px}
+@media(max-width:860px){.who{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.who{grid-template-columns:1fr}}
+.reg{background:var(--navy);color:#fff;border-radius:22px;padding:clamp(28px,4.5vw,56px);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.reg h2{color:#fff}
+.reg .kick{color:var(--gold)}
+.reg p{color:#c8d6e4;margin:14px 0 0}
+.reg ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.reg li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff22;padding-bottom:12px;font-size:15.5px}
+.reg li span{color:#c8d6e4}
+.reg li b{font:600 15px Montserrat,sans-serif;color:var(--gold);text-align:right}
+.reg .btn{margin-top:22px}
+@media(max-width:860px){.reg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="wrap"><span>A Global Youth Movement</span><span><a href="index.html#about">About</a><a href="conference.html" aria-current="page">Conference</a><a href="index.html#publications">Publications</a><a href="index.html#sdgs">Global Network</a><a href="index.html#join">Contact</a></span></div></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="RISE GLOBAL home"><img src="img/logo.svg" alt="RISE GLOBAL"></a>
+    <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="links" id="links">
+      <li><a href="index.html#values">Core Values</a></li>
+      <li><a href="index.html#programs">Our Programs</a></li>
+      <li><a href="index.html#activities">Activities</a></li>
+      <li><a href="index.html#publications">Publications</a></li>
+    </ul>
+    <a class="btn gold" href="join.html">Join Us</a>
+  </div>
+</header>
+
+<main>
+<section class="chero">
+  <div class="wrap">
+    <p class="kick">RISE GLOBAL International Youth Conference</p>
+    <h1>Rising Together: <span>Youth, Innovation and Sustainable Impact</span> for a Shared Future</h1>
+    <p class="tag">Six tracks. One generation. A shared future.</p>
+    <p class="lead">A gathering of young leaders, researchers, entrepreneurs and communities from around the world to share ideas, publish research and turn knowledge into action for the Sustainable Development Goals.</p>
+    <div class="cta"><a class="btn gold" href="#register">Registration info →</a><a class="btn line" href="#tracks">See the 6 tracks</a></div>
+    <div class="facts">
+      <div class="fact"><small>Date</small><b>To be announced</b></div>
+      <div class="fact"><small>Venue</small><b>To be announced</b></div>
+      <div class="fact"><small>Format</small><b>To be announced</b></div>
+      <div class="fact"><small>Registration</small><b>Opening soon</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap intro">
+    <div>
+      <p class="kick">About the conference</p>
+      <h2>Where ideas meet action.</h2>
+    </div>
+    <div>
+      <p>The RISE GLOBAL Conference brings our core values of Resilience, Integrity, Service and Empowerment into one forum. It connects young people with academics, practitioners, small businesses and partner institutions across countries.</p>
+      <p>Participants can present papers, join panel discussions and workshops, and build networks for collaboration. Selected papers may be considered for publication in conference proceedings and partner journals.</p>
+      <a class="link" href="#tracks">Explore the tracks →</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tracks" style="background:var(--soft)">
+  <div class="wrap">
+    <p class="kick">Conference tracks</p>
+    <h2>Six topics, one shared future.</h2>
+    <div class="tracks">
+      <article class="tr" style="--c:#09a896"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5"/><path d="M6 28c0-6 4-10 10-10s10 4 10 10"/></svg><h3>Youth Leadership for Sustainable Development</h3><p>The role of young people in achieving the SDGs, character-based leadership and civic participation.</p></article>
+      <article class="tr" style="--c:#2e9d4f"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26C8 14 15 7 27 6c-1 12-8 19-19 20z"/><path d="M8 26l10-10"/></svg><h3>Green Economy and Climate Action</h3><p>Green economy, clean energy, circular solutions and local climate action.</p></article>
+      <article class="tr" style="--c:#e0a10f"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13l3-7h16l3 7"/><path d="M5 13h22v3a3 3 0 0 1-5 2 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-5-2z"/><path d="M7 19v8h18v-8M13 27v-5h6v5"/></svg><h3>Empowering MSMEs for Inclusive Growth</h3><p>Strengthening UMKM, social entrepreneurship and access to finance.</p></article>
+      <article class="tr" style="--c:#1d3b61"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M11 27h10M16 21v6M11 14l3 3 6-6"/></svg><h3>Digital Innovation for Social Impact</h3><p>Technology, AI and digital literacy that serve communities.</p></article>
+      <article class="tr" style="--c:#6a4fb0"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8c4-2 8-2 12 1 4-3 8-3 12-1v17c-4-2-8-2-12 1-4-3-8-3-12-1z"/><path d="M16 9v17"/></svg><h3>Education, Research and Publication for Global Change</h3><p>Research and scientific publication by the young generation.</p></article>
+      <article class="tr" style="--c:#c2553a"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c-4 5-4 17 0 22M16 5c4 5 4 17 0 22"/></svg><h3>Community Resilience and Global Collaboration</h3><p>Community resilience, humanitarian action and cooperation across nations.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick">Who should join</p>
+    <h2>Open to everyone who wants to make an impact.</h2>
+    <ul class="who">
+      <li><b>Students &amp; youth</b>Share your ideas and grow your network.</li>
+      <li><b>Researchers &amp; lecturers</b>Present papers and publish your work.</li>
+      <li><b>UMKM &amp; entrepreneurs</b>Learn, showcase and find partners.</li>
+      <li><b>Institutions &amp; communities</b>Collaborate on programs and policy.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="register" style="padding-top:0">
+  <div class="wrap"><div class="reg">
+    <div>
+      <p class="kick">Call for papers &amp; registration</p>
+      <h2>Details coming soon.</h2>
+      <p>Important dates, fees and submission guidelines will be announced here. Want to be informed first, or interested in becoming a speaker or partner? Join RISE GLOBAL and we will contact you.</p>
+      <a class="btn gold" href="join.html">Join Us to stay updated →</a>
+    </div>
+    <ul>
+      <li><span>Call for papers opens</span><b>To be announced</b></li>
+      <li><span>Abstract deadline</span><b>To be announced</b></li>
+      <li><span>Full paper deadline</span><b>To be announced</b></li>
+      <li><span>Registration deadline</span><b>To be announced</b></li>
+      <li><span>Conference day</span><b>To be announced</b></li>
+    </ul>
+  </div></div>
+</section>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <img src="img/logo-white.svg" alt="RISE GLOBAL">
+      <p>Building Character. Empowering Youth. Serving Humanity.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="index.html#about">About</a></li><li><a href="index.html#programs">Our Programs</a></li><li><a href="index.html#activities">Activities</a></li><li><a href="conference.html">Conference</a></li></ul></div>
+    <div><h4>Learn</h4><ul><li><a href="index.html#publications">Publications</a></li><li><a href="https://dhsjournal.id/index.php/index/en" target="_blank" rel="noopener">DHS Journal</a></li><li><a href="umkm.html">UMKM Business Check</a></li></ul></div>
+    <div><h4>Get Involved</h4><ul><li><a href="join.html">Join Us</a></li><li><a href="index.html#programs">Programs</a></li></ul></div>
+  </div>
+  <div class="wrap fb"><span>Institutional support: PT Global Digital Sains Tekno</span><span>© 2026 RISE GLOBAL. All rights reserved.</span></div>
+</footer>
+
+<script>
+{const btn=document.getElementById('menu'),links=document.getElementById('links');
+btn.onclick=()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)};}
+</script>
+<a href="#" id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<style>#toTop{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 8px 20px #1d3b6140;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}#toTop.show{opacity:1;visibility:visible;transform:none}#toTop:hover{background:#ffc43f}#toTop svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}@media print{#toTop{display:none}}</style>
+<script>{const t=document.getElementById('toTop');const f=()=>t.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}</script>
+</body>
+</html>
