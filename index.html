@@ -132,6 +132,11 @@ header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(-
 @media(max-width:560px){.stories{grid-template-columns:1fr}}
 /* publications */
 .pub{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,64px);align-items:center;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(28px,5vw,56px)}
+.proc{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,48px);align-items:center;margin-top:24px;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,40px)}
+.proc>img{width:clamp(120px,14vw,170px);border-radius:6px;box-shadow:0 14px 30px #1d3b6133}
+.proc h3{font-size:clamp(22px,2.4vw,30px);color:var(--navy);margin-bottom:10px}
+.proc p:not(.kick){color:var(--mute);margin:0 0 20px;max-width:60ch}
+@media(max-width:640px){.proc{grid-template-columns:1fr}}
 .pub>img{width:clamp(160px,20vw,240px);border-radius:6px;box-shadow:0 20px 40px #0006}
 .pub .kick{color:var(--gold)}
 .pub h2{color:#fff;margin-bottom:12px}
@@ -175,7 +180,7 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 </head>
 <body>
 
-<div class="util"><div class="wrap"><span>A Global Youth Movement</span><span><a href="#about">About</a><a href="conference.html">Conference</a><a href="#publications">Publications</a><a href="#sdgs">Global Network</a><a href="#join">Contact</a></span></div></div>
+<div class="util"><div class="wrap"><span>A Global Youth Movement</span><span><a href="#about">About</a><a href="conference.html">Conference</a><a href="#publications">Publications</a><a href="https://dhsjournal.id/index.php/RiseGlobal/en/index" target="_blank" rel="noopener">Proceedings</a><a href="#sdgs">Global Network</a><a href="#join">Contact</a></span></div></div>
 
 <header>
   <div class="wrap nav">
@@ -290,6 +295,15 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
         <p><b>NIRANTARA</b> shares research, ideas, and community engagement. RISE GLOBAL publishes research and youth voices through:</p>
         <ul class="chips"><li>Scientific journals</li><li>Conference proceedings</li><li>Books &amp; monographs</li><li>Policy briefs</li><li>Research reports</li><li>Articles &amp; opinion</li></ul>
         <a class="btn gold" href="https://dhsjournal.id/index.php/index/en" target="_blank" rel="noopener">Explore Publications →</a>
+      </div>
+    </div>
+    <div class="proc">
+      <img src="img/proceeding.jpg" alt="Proceedings of RISE GLOBAL Youth Conference, cover" loading="lazy">
+      <div>
+        <p class="kick">New · Proceedings</p>
+        <h3>Proceedings of RISE GLOBAL Youth Conference</h3>
+        <p>An open-access publication of peer-reviewed papers from the RISE GLOBAL Youth Conference series: youth leadership, sustainable development, green economy, MSME empowerment, digital innovation, education and community resilience.</p>
+        <a class="btn gold" href="https://dhsjournal.id/index.php/RiseGlobal/en/index" target="_blank" rel="noopener">Visit Proceedings →</a>
       </div>
     </div>
   </div>
