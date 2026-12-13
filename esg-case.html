@@ -242,6 +242,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.n
 .sent.ok{color:#0b6b4f;font-weight:600}.sent.err{color:#a1271b}
 textarea.copy{width:100%;min-height:120px;font:13px/1.5 monospace;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 [hidden]{display:none!important}
+.credits{background:#fff7e0;border-left:5px solid var(--gold);border-radius:10px;padding:14px 18px;margin:0 0 22px;font-size:15.5px;max-width:80ch}
 /* presenter mode */
 html.present .util,html.present header,html.present footer,html.present #toTop{display:none}
 html.present body{zoom:1.22}
@@ -289,9 +290,10 @@ html.present #present{position:fixed;top:12px;right:12px;z-index:60}
 <div class="wrap">
 <p class="kick">Simulation</p>
 <h2>You are the project team. You have 120 credits.</h2>
-<p class="lead">Four decision rounds. Each option costs credits and raises data quality and audit readiness. Points = data quality + audit readiness + half of the credits you did not spend. The best possible result is 194 points, which is a grade of 100; your grade is your points divided by 194, times 100. It appears as soon as you choose.</p>
+<p class="lead">Four decision rounds. Each option costs credits and raises data quality and audit readiness. Points = data quality + audit readiness + half of the credits you did not spend. The best possible result is a grade of 100; your grade is your points divided by the maximum, times 100. It appears as soon as you choose.</p>
 <div class="seg" role="group" aria-label="Choose mode"><button type="button" id="mStu" aria-pressed="true">Student mode: each student on their own device</button><button type="button" id="mCls" aria-pressed="false">Classroom mode: lecturer's screen</button></div>
 
+<div class="credits"><b>What are credits?</b> Credits stand for the project's limited money, time and staff. Every option costs credits and you start with 120, so you cannot buy the most expensive option in every round. The most expensive option is not always the best: credits you do not spend also count (every 2 credits left = 1 point). Spend where the risk is biggest, and do not overspend where a smaller fix is enough.</div>
 <div id="stuMode">
 <p class="note" style="margin:0 0 14px">You can do this simulation only once. Each answer is final as soon as you choose it.</p>
 <form class="sform" id="sform">
@@ -450,25 +452,28 @@ const ROLES=[['Finance Director','Chairs the team, owns the budget and the final
 $('#roles').innerHTML=ROLES.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
 
 // simulation
-const BUDGET=120,MAXP=194,gr=x=>Math.round(x/MAXP*100);
-const R=[
-{t:'Electricity',q:'Electricity use comes from monthly utility bills typed by hand into a spreadsheet. What do you do?',p:'Discuss: which errors can manual entry create, and how would anyone find them later?',o:[
-['Keep the spreadsheet, add a second-person monthly review',5,8,8,'Catches some typing errors, but the number is still a manual copy with a weak audit trail.'],
-['Automate meter readings and reconcile them to the bills each month',20,22,22,'Data arrives automatically with a timestamp, and reconciliation to bills is a control an auditor can re-perform.'],
-['Ask a consultant to estimate electricity from production volume',10,3,0,'Replaces real data with an estimate. Cheaper than metering, but less reliable than the bills you already have.']],best:1},
-{t:'Water',q:'Several older facilities estimate their water use instead of metering it. What do you do?',p:'Discuss: what is the difference between a reasonable estimate and auditable evidence?',o:[
-['Keep the estimates, but managers sign them off',4,3,2,'Adds accountability, but a signature does not turn an estimate into a measurement.'],
-['Install IoT monitoring at every facility lacking automated metering',25,25,20,'This is what the company did (Section 14.1): measured, timestamped and traceable data closes the estimated-not-measured gap.'],
-['Meter only the largest older facility',12,14,10,'A partial fix: the biggest site is measured, the rest stay estimated.']],best:1},
-{t:'Scope 3 suppliers',q:'About 40 suppliers make up most of the product footprint, and you have no data from them. What do you do?',p:'Discuss: how much assurance is enough, and who should pay for it?',o:[
-['Use industry-average emission factors for all suppliers',5,6,4,'Quick and cheap, but it says nothing about your actual suppliers and cannot show improvement.'],
-['Standard template and annual submission for all; assured data from the largest suppliers',30,25,26,'This is what the company did: comparable data from everyone, independent assurance where most of the footprint sits, like a SOC report (Section 7.5).'],
-['Require independently assured data from all 40 suppliers',55,28,30,'The most reliable, but very costly and hard for small suppliers. Small gain over targeting the largest.']],best:1},
-{t:'Where the data lives',q:'Data now arrives from meters, bills and suppliers. Where and how do you store it for reporting?',p:'Discuss: could an auditor test every record, and trace each one back to its source?',o:[
-['Keep departmental spreadsheets and consolidate at year-end',0,0,0,'Costs nothing now, but definitions drift between files and nothing reconciles.'],
-['A dedicated ESG data warehouse, star schema, source link on every row',25,20,24,'This is what the company did (Section 9.2): consistent definitions, reconciliation, and a full population ready for CAATs testing (Chapter 7).'],
-['A BI dashboard connected to the existing spreadsheets',10,6,4,'Looks impressive, but a dashboard on top of weak data is still weak data.']],best:1}];
+const BUDGET=120;let MAXP=200;const gr=x=>Math.round(x/MAXP*100);
 const L='ABC';
+const R=[
+{t:'Electricity',q:'Electricity use comes from monthly utility bills typed by hand into a spreadsheet. What do you do?',p:'Discuss: which errors can manual entry create, and what is the cheapest control that would catch them?',o:[
+['Keep the spreadsheet, add a second-person monthly review',5,8,8,'Catches some typing errors, but the number is still a manual copy with a weak audit trail.'],
+['Automate meter readings and reconcile them to the bills each month',20,22,22,'Right-sized: data arrives automatically with a timestamp, and reconciliation to bills is a control an auditor can re-perform.'],
+['Replace the whole ERP with a new energy-management system',50,25,24,'Slightly better data, but far more than the problem needs. Those credits were needed for the bigger gaps.']],best:1},
+{t:'Water',q:'Several older facilities estimate their water use instead of metering it. What do you do?',p:'Discuss: where exactly is the gap, and does every site need new equipment?',o:[
+['Replace the meters at every facility, including sites already metered',55,27,22,'Spends heavily on sites that were already fine. Little extra quality for a lot of credits.'],
+['Keep the estimates, but managers sign them off',4,3,2,'Adds accountability, but a signature does not turn an estimate into a measurement.'],
+['Install IoT monitoring only at the facilities lacking automated metering',25,25,20,'What the company did (Section 14.1): fix exactly where the gap is. Measured, timestamped, traceable data.']],best:2},
+{t:'Scope 3 suppliers',q:'About 40 suppliers make up most of the product footprint, and you have no data from them. What do you do?',p:'Discuss: this is the biggest gap. How much assurance is enough, and where should it go?',o:[
+['Standard template and annual submission for all; assured data from the largest suppliers',30,25,26,'What the company did: comparable data from everyone, independent assurance where most of the footprint sits, like a SOC report (Section 7.5).'],
+['Require independently assured data from all 40 suppliers',55,28,30,'Most reliable, but very costly and hard for small suppliers. A small gain over targeting the largest.'],
+['Use industry-average emission factors for all suppliers',5,6,4,'Quick and cheap, but it says nothing about your actual suppliers. The biggest gap stays open.']],best:0},
+{t:'Where the data lives',q:'Data now arrives from meters, bills and suppliers. Where and how do you store it for reporting?',p:'Discuss: could an auditor test every record and trace it back to its source?',o:[
+['Keep departmental spreadsheets and consolidate at year-end',0,0,0,'Costs nothing now, but definitions drift between files and nothing reconciles.'],
+['Buy a full enterprise ESG software suite with AI analytics',60,22,25,'Impressive, but most features are not needed. The core need is consistent, testable data.'],
+['A dedicated ESG data warehouse, star schema, source link on every row',25,20,24,'What the company did (Section 9.2): consistent definitions, reconciliation, and a full population ready for CAATs testing (Chapter 7).']],best:2}];
+{let m=0;const go=(i,c,a,b)=>{if(c>BUDGET)return;if(i==4){m=Math.max(m,a+b+Math.floor((BUDGET-c)/2));return}R[i].o.forEach(o=>go(i+1,c+o[1],a+o[2],b+o[3]))};go(0,0,0,0);MAXP=m}
+const BEST=R.map(r=>L[r.best]).join(', ');
+
 const def=()=>({n:5,names:['Team 1','Team 2','Team 3','Team 4','Team 5','Team 6'],round:0,revealed:false,picks:[[],[],[],[]]});
 let S=store.sim&&store.sim.picks?store.sim:def();if(S.n!=4&&S.n!=5)S.n=5;
 const put=()=>{store.sim=S;save()};
@@ -479,7 +484,7 @@ const drawBoard=()=>{const u=Math.min(doneUpto(),4);const rows=[...Array(S.n).ke
 $('#board').innerHTML=rows.sort((a,b)=>b.score-a.score).map(r=>`<div class="tm ${r.score==top&&u>0?'lead1':''}"><div><b>${esc(S.names[r.t])}</b><span>${gr(r.score)}/100 · ${r.score} pts</span></div><i><u style="width:${Math.min(100,r.score/2)}%"></u></i><small>Quality ${r.dq} · Audit readiness ${r.ar} · Credits left ${r.left}</small></div>`).join('')};
 const drawRound=()=>{
 if(S.round>=4){const rows=[...Array(S.n).keys()].map(t=>({t,...stats(t,4)})).sort((a,b)=>b.score-a.score);
-$('#round').innerHTML=`<div class="debrief"><span class="rtag">Debrief</span><h3>${esc(S.names[rows[0].t])} wins with ${rows[0].score} points</h3><p>The company's own path (option B in every round) costs 100 credits and scores 194 points. Compare each team's choices with it.</p><div style="overflow-x:auto"><table><thead><tr><th>Team</th>${R.map(r=>`<th>${r.t}</th>`).join('')}<th>Points</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(S.names[x.t])}</td>${R.map((r,i)=>`<td>${S.picks[i][x.t]==null?'none':L[S.picks[i][x.t]]}</td>`).join('')}<td><b>${x.score}</b></td></tr>`).join('')}<tr><td><i>The company</i></td>${R.map(()=>'<td>B</td>').join('')}<td><b>194</b></td></tr></tbody></table></div><p style="margin-top:14px">Next, open the <a href="#solution">pipeline</a> to see how the company's choices fit together.</p><div class="nav2"><button class="btn ghost sm" id="back" type="button">Back to round 4</button><button class="btn gold sm" id="again" type="button">Play again</button></div></div>`;return}
+$('#round').innerHTML=`<div class="debrief"><span class="rtag">Debrief</span><h3>${esc(S.names[rows[0].t])} wins with ${rows[0].score} points</h3><p>The company's own path (${BEST}) scores ${MAXP} points. Compare each team's choices with it.</p><div style="overflow-x:auto"><table><thead><tr><th>Team</th>${R.map(r=>`<th>${r.t}</th>`).join('')}<th>Points</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(S.names[x.t])}</td>${R.map((r,i)=>`<td>${S.picks[i][x.t]==null?'none':L[S.picks[i][x.t]]}</td>`).join('')}<td><b>${x.score}</b></td></tr>`).join('')}<tr><td><i>The company</i></td>${R.map(r=>`<td>${L[r.best]}</td>`).join('')}<td><b>${MAXP}</b></td></tr></tbody></table></div><p style="margin-top:14px">Next, open the <a href="#solution">pipeline</a> to see how the company's choices fit together.</p><div class="nav2"><button class="btn ghost sm" id="back" type="button">Back to round 4</button><button class="btn gold sm" id="again" type="button">Play again</button></div></div>`;return}
 const r=R[S.round],rv=S.picks[S.round].filter(x=>x!=null).length>=S.n;
 $('#round').innerHTML=`<span class="rtag">Round ${S.round+1} of 4 · ${r.t}</span><h3>${r.q}</h3><div class="prompt">${r.p}</div><div class="opts">${r.o.map((o,k)=>`<div class="opt ${rv&&k==r.best?'best':''}"><h4>${L[k]}. ${o[0]}<span>${o[1]} credits</span></h4>${rv?`<p>${o[4]}</p><div class="fx"><span>Quality +${o[2]}</span><span>Audit readiness +${o[3]}</span>${k==r.best?'<span class="tc">Closest to the case</span>':''}</div>`:''}</div>`).join('')}</div>
 <div class="picks"><b style="font:700 14px Montserrat;color:var(--mute)">Enter each team's choice: the score appears at once</b>${[...Array(S.n).keys()].map(t=>{const left=stats(t,S.round).left,k0=S.picks[S.round][t],o0=k0==null?null:r.o[k0],now=stats(t,S.round+1);return `<div class="pick"><b>${esc(S.names[t])}</b><div>${r.o.map((o,k)=>`<button type="button" data-t="${t}" data-k="${k}" aria-pressed="${S.picks[S.round][t]==k}" ${o[1]>left?'disabled':''} aria-label="${esc(S.names[t])} chooses ${L[k]}">${L[k]}</button>`).join('')}<small>${o0?`<b class="gain">+${o0[2]} quality, +${o0[3]} audit, ${o0[1]} credits</b> · total ${now.score} pts`:`${left} credits left`}</small></div></div>`}).join('')}</div>
@@ -511,7 +516,7 @@ const sBoard=()=>{const x=ust(4);$('#sWho').textContent=U.name;$('#sboard').inne
 const summary=()=>{const x=ust(4);return {name:U.name,nim:U.nim,cls:U.cls,score:x.score,dq:x.dq,ar:x.ar,left:x.left,choices:R.map((r,i)=>`${r.t}: ${U.picks[i]==null?'none':L[U.picks[i]]+'. '+r.o[U.picks[i]][0]}`)}};
 const sRound=()=>{
 if(U.round>=4){const m=summary();
-$('#sround').innerHTML=`<span class="rtag">Finished</span><h3>Your grade: ${gr(m.score)} / 100</h3><p>You earned ${m.score} of ${MAXP} possible points. The highest score, ${MAXP} points (100), comes from the company's own path: option B in every round.</p><ul class="attr">${m.choices.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${U.sent?'<p class="sent ok">Your score has been sent to your lecturer. Thank you!</p>':'<button class="btn gold" id="ssend" type="button">Send my score to the lecturer</button><div id="smsg" class="sent" aria-live="polite"></div>'}${U.sent?'<div class="nav2"><a class="btn ghost sm" href="#solution">See what the company did</a></div>':''}`;return}
+$('#sround').innerHTML=`<span class="rtag">Finished</span><h3>Your grade: ${gr(m.score)} / 100</h3><p>You earned ${m.score} of ${MAXP} possible points. The highest score, ${MAXP} points (100), comes from the company's own path: ${BEST}.</p><ul class="attr">${m.choices.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${U.sent?'<p class="sent ok">Your score has been sent to your lecturer. Thank you!</p>':'<button class="btn gold" id="ssend" type="button">Send my score to the lecturer</button><div id="smsg" class="sent" aria-live="polite"></div>'}${U.sent?'<div class="nav2"><a class="btn ghost sm" href="#solution">See what the company did</a></div>':''}`;return}
 const r=R[U.round],k0=U.picks[U.round],left=ust(U.round).left;
 $('#sround').innerHTML=`<span class="rtag">Round ${U.round+1} of 4 · ${r.t}</span><h3>${r.q}</h3><div class="prompt">${r.p}</div><p class="note" style="margin:-6px 0 12px">You have ${left} credits left.</p><div class="opts">${r.o.map((o,k)=>`<button type="button" class="opt sopt ${k0==k?'me':''} ${k0!=null&&k!=k0?'dim':''} ${k0!=null&&k==r.best?'best':''}" data-k="${k}" ${k0!=null||o[1]>left?'disabled':''}><h4>${L[k]}. ${o[0]}<span>${o[1]} credits</span></h4>${k0!=null?`<p>${o[4]}</p><div class="fx"><span>Quality +${o[2]}</span><span>Audit readiness +${o[3]}</span>${k==r.best?'<span class="tc">Closest to the case</span>':''}</div>`:o[1]>left?'<p class="note" style="margin:4px 0 0">Not enough credits</p>':''}</button>`).join('')}</div>${k0!=null?`<div class="res">You chose <b>${L[k0]}</b>: +${r.o[k0][2]} quality, +${r.o[k0][3]} audit readiness, ${r.o[k0][1]} credits. Your score is now <b>${ust(U.round+1).score} points</b>.</div>`:''}<div class="nav2">${k0!=null?`<button class="btn gold sm" id="snext" type="button">${U.round==3?'See my final score':'Next round'}</button>`:''}</div>`};
 const sAll=()=>{const on=!!U;if(!on){putU()}$('#sform').hidden=on;$('#sgame').hidden=!on;if(on){sRound();sBoard()}putU()};

@@ -242,6 +242,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.n
 .sent.ok{color:#0b6b4f;font-weight:600}.sent.err{color:#a1271b}
 textarea.copy{width:100%;min-height:120px;font:13px/1.5 monospace;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 [hidden]{display:none!important}
+.credits{background:#fff7e0;border-left:5px solid var(--gold);border-radius:10px;padding:14px 18px;margin:0 0 22px;font-size:15.5px;max-width:80ch}
 /* presenter mode */
 html.present .util,html.present header,html.present footer,html.present #toTop{display:none}
 html.present body{zoom:1.22}
@@ -291,6 +292,7 @@ html.present #present{position:fixed;top:12px;right:12px;z-index:60}
 <h2>You are the finance and risk team. You have 120 credits.</h2>
 <p class="lead">Four decision rounds. Each option costs credits (time and resources) and raises fairness and ethics &amp; control. Points = fairness + ethics &amp; control + half of the credits you did not spend. The best possible result is a grade of 100; your grade is your points divided by the maximum, times 100. It appears as soon as you choose.</p>
 <div class="seg" role="group" aria-label="Choose mode"><button type="button" id="mStu" aria-pressed="true">Student mode: each student on their own device</button><button type="button" id="mCls" aria-pressed="false">Classroom mode: lecturer's screen</button></div>
+<div class="credits"><b>What are credits?</b> Credits stand for the project's limited money, time and staff. Every option costs credits and you start with 120, so you cannot buy the most expensive option in every round. The most expensive option is not always the best: credits you do not spend also count (every 2 credits left = 1 point). Spend where the risk is biggest, and do not overspend where a smaller fix is enough.</div>
 <div id="stuMode">
 <p class="note" style="margin:0 0 14px">You can do this simulation only once. Each answer is final as soon as you choose it.</p>
 <form class="sform" id="sform">
@@ -456,23 +458,24 @@ const BUDGET=120;let MAXP=200;const gr=x=>Math.round(x/MAXP*100);
 const L='ABC';
 const R=[
 {t:'Spotting the pattern',q:'A routine review shows applicants from certain postal codes get systematically lower credit scores. The model is accurate overall. What do you do first?',p:'Discuss: does high accuracy make a pattern like this acceptable?',o:[
-['Note it in the review file; the model is accurate, so take no action',0,0,0,'Ignoring a known pattern conflicts with integrity and due care. Accuracy does not excuse it.'],
+['Pass it to the data-science team; it is not a finance matter',5,6,2,'The case argues the opposite: bias risk is part of the finance function\'s own responsibility.'],
 ['Run a formal bias test across postal codes and document the results',15,18,22,'Due care: test proactively and keep the evidence. This is how a finance team confirms the pattern.'],
-['Pass it to the data-science team; it is not a finance matter',5,6,2,'The case argues the opposite: bias risk is part of the finance function\'s own responsibility.']],best:1},
+['Suspend all lending until a full investigation is finished',60,20,22,'Very cautious, but it stops the whole business when a focused test would answer the question. Those credits are needed later.']],best:1},
 {t:'Finding the cause',q:'Ethnicity and religion fields were already removed from the inputs. How can the model still be biased?',p:'Discuss: can a model discriminate without ever seeing a sensitive field?',o:[
 ['Run a proxy analysis: which variables correlate with the excluded characteristics?',20,22,20,'This is what revealed postal code, and several other variables, as statistical proxies.'],
 ['Conclude bias is impossible because the sensitive fields were removed',0,0,0,'Removing a field does not remove its signal. This is exactly the algorithmic bias trap of Section 11.3.'],
 ['Commission a full external model audit before doing anything',45,24,22,'Thorough but slow and costly; the team could identify the proxy itself first.']],best:0},
 {t:'The trade-off',q:'Removing postal code would modestly reduce the model\'s accuracy in predicting defaults. What do you decide?',p:'Discuss: which ethics principles are at stake, and what is a small loss in accuracy worth?',o:[
 ['Keep postal code: the accuracy is worth it for the business',0,0,0,'Leadership judged this inconsistent with integrity and objectivity, however well the model performs.'],
-['Keep postal code, but add manual review for applicants from affected areas',20,10,8,'Treats the symptom. The bias stays inside the model, and manual review adds inconsistency.'],
+['Keep postal code, but manually review every applicant from affected areas',30,10,8,'Treats the symptom. The bias stays inside the model, and manual review adds inconsistency.'],
 ['Remove postal code and the variables strongly correlated with it; accept the modest accuracy loss',25,28,25,'This is what the team did: fairness and ethics over a small gain in accuracy.']],best:2},
 {t:'After retraining',q:'The model has been retrained without the proxy variables. What now?',p:'Discuss: what could bring the bias back, and who would notice?',o:[
 ['Close the issue: the retrained model is fixed',0,4,0,'Any future update could bring a new proxy. A one-off fix is not a control.'],
 ['Set up ongoing bias-testing monitoring for this model and every future update',20,20,25,'This is what the team did: bias testing becomes a routine control, like any other.'],
-['Re-test for bias once a year at audit time',10,10,10,'Better than nothing, but a model can change many times in a year.']],best:1}];
+['Create an external ethics board to approve every single credit decision',55,22,26,'Strong oversight, but slow and very costly for every loan. Automated, routine bias testing does the job.']],best:1}];
 {let m=0;const go=(i,c,a,b)=>{if(c>BUDGET)return;if(i==4){m=Math.max(m,a+b+Math.floor((BUDGET-c)/2));return}R[i].o.forEach(o=>go(i+1,c+o[1],a+o[2],b+o[3]))};go(0,0,0,0);MAXP=m}
 const BEST=R.map(r=>L[r.best]).join(', ');
+
 
 const def=()=>({n:5,names:['Team 1','Team 2','Team 3','Team 4','Team 5','Team 6'],round:0,revealed:false,picks:[[],[],[],[]]});
 let S=store.sim&&store.sim.picks?store.sim:def();if(S.n!=4&&S.n!=5)S.n=5;
