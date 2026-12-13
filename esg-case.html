@@ -136,6 +136,7 @@ h2+.lead,h2+p{margin-top:14px}
 .pick button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pick button:disabled{opacity:.35;cursor:not-allowed}
 .pick small{color:var(--mute);font-size:13px;align-self:center}
+.pick .gain{color:#0b6b4f;font:700 13px Inter}
 .nav2{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .board{background:var(--navy);color:#fff;border-radius:18px;padding:20px}
 .board h3{font-size:17px;margin:18px 0 10px}
@@ -274,13 +275,12 @@ html.present #present{position:fixed;top:12px;right:12px;z-index:60}
 <div class="wrap">
 <p class="kick">Classroom simulation</p>
 <h2>You are the project team. You have 120 credits.</h2>
-<p class="lead">Split the class into teams of four or five. Each round, teams discuss the problem, choose one option and tell the facilitator. The facilitator records every team's choice, then reveals the results. Higher data quality and audit readiness score points, and every 2 unspent credits add 1 point.</p>
+<p class="lead">Split the class into 5 teams. Each round, teams discuss the problem, choose one option and tell the facilitator. The facilitator enters every team's choice, and the scores appear straight away. Higher data quality and audit readiness score points, and every 2 unspent credits add 1 point.</p>
 
 <div class="roles" id="roles"></div>
 
 <div class="setup">
-<label for="nteams"><b>Number of teams</b></label>
-<select id="nteams"></select>
+<b>5 teams</b>
 <div class="tnames" id="tnames"></div>
 <button class="btn ghost sm" id="restart" type="button">Restart simulation</button>
 </div>
@@ -436,22 +436,21 @@ const R=[
 ['A dedicated ESG data warehouse, star schema, source link on every row',25,20,24,'This is what the company did (Section 9.2): consistent definitions, reconciliation, and a full population ready for CAATs testing (Chapter 7).'],
 ['A BI dashboard connected to the existing spreadsheets',10,6,4,'Looks impressive, but a dashboard on top of weak data is still weak data.']],best:1}];
 const L='ABC';
-const def=()=>({n:4,names:['Team 1','Team 2','Team 3','Team 4','Team 5','Team 6'],round:0,revealed:false,picks:[[],[],[],[]]});
-let S=store.sim&&store.sim.picks?store.sim:def();
+const def=()=>({n:5,names:['Team 1','Team 2','Team 3','Team 4','Team 5','Team 6'],round:0,revealed:false,picks:[[],[],[],[]]});
+let S=store.sim&&store.sim.picks?store.sim:def();S.n=5;
 const put=()=>{store.sim=S;save()};
-$('#nteams').innerHTML=[2,3,4,5,6].map(n=>`<option value="${n}">${n} teams</option>`).join('');
 const stats=(t,upto)=>{let c=0,dq=0,ar=0;for(let r=0;r<upto;r++){const k=S.picks[r][t];if(k==null)continue;const o=R[r].o[k];c+=o[1];dq+=o[2];ar+=o[3]}return{c,dq,ar,left:BUDGET-c,score:dq+ar+Math.floor((BUDGET-c)/2)}};
-const doneUpto=()=>S.round+(S.revealed?1:0);
-const drawNames=()=>{$('#nteams').value=S.n;$('#tnames').innerHTML=S.names.slice(0,S.n).map((n,i)=>`<input aria-label="Name of team ${i+1}" data-i="${i}" value="${esc(n)}">`).join('')};
+const doneUpto=()=>S.round+1;
+const drawNames=()=>{$('#tnames').innerHTML=S.names.slice(0,S.n).map((n,i)=>`<input aria-label="Name of team ${i+1}" data-i="${i}" value="${esc(n)}">`).join('')};
 const drawBoard=()=>{const u=Math.min(doneUpto(),4);const rows=[...Array(S.n).keys()].map(t=>({t,...stats(t,u)}));const top=Math.max(...rows.map(r=>r.score));
 $('#board').innerHTML=rows.sort((a,b)=>b.score-a.score).map(r=>`<div class="tm ${r.score==top&&u>0?'lead1':''}"><div><b>${esc(S.names[r.t])}</b><span>${r.score} pts</span></div><i><u style="width:${Math.min(100,r.score/2)}%"></u></i><small>Quality ${r.dq} · Audit readiness ${r.ar} · Credits left ${r.left}</small></div>`).join('')};
 const drawRound=()=>{
 if(S.round>=4){const rows=[...Array(S.n).keys()].map(t=>({t,...stats(t,4)})).sort((a,b)=>b.score-a.score);
 $('#round').innerHTML=`<div class="debrief"><span class="rtag">Debrief</span><h3>${esc(S.names[rows[0].t])} wins with ${rows[0].score} points</h3><p>The company's own path (option B in every round) costs 100 credits and scores 194 points. Compare each team's choices with it.</p><div style="overflow-x:auto"><table><thead><tr><th>Team</th>${R.map(r=>`<th>${r.t}</th>`).join('')}<th>Points</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(S.names[x.t])}</td>${R.map((r,i)=>`<td>${S.picks[i][x.t]==null?'none':L[S.picks[i][x.t]]}</td>`).join('')}<td><b>${x.score}</b></td></tr>`).join('')}<tr><td><i>The company</i></td>${R.map(()=>'<td>B</td>').join('')}<td><b>194</b></td></tr></tbody></table></div><p style="margin-top:14px">Next, open the <a href="#solution">pipeline</a> to see how the company's choices fit together.</p><div class="nav2"><button class="btn ghost sm" id="back" type="button">Back to round 4</button><button class="btn gold sm" id="again" type="button">Play again</button></div></div>`;return}
-const r=R[S.round],rv=S.revealed;
+const r=R[S.round],rv=S.picks[S.round].filter(x=>x!=null).length>=S.n;
 $('#round').innerHTML=`<span class="rtag">Round ${S.round+1} of 4 · ${r.t}</span><h3>${r.q}</h3><div class="prompt">${r.p}</div><div class="opts">${r.o.map((o,k)=>`<div class="opt ${rv&&k==r.best?'best':''}"><h4>${L[k]}. ${o[0]}<span>${o[1]} credits</span></h4>${rv?`<p>${o[4]}</p><div class="fx"><span>Quality +${o[2]}</span><span>Audit readiness +${o[3]}</span>${k==r.best?'<span class="tc">Closest to the case</span>':''}</div>`:''}</div>`).join('')}</div>
-<div class="picks"><b style="font:700 14px Montserrat;color:var(--mute)">Record each team's choice</b>${[...Array(S.n).keys()].map(t=>{const left=stats(t,S.round).left;return `<div class="pick"><b>${esc(S.names[t])}</b><div>${r.o.map((o,k)=>`<button type="button" data-t="${t}" data-k="${k}" aria-pressed="${S.picks[S.round][t]==k}" ${rv||o[1]>left?'disabled':''} aria-label="${esc(S.names[t])} chooses ${L[k]}">${L[k]}</button>`).join('')}<small>${left} credits left</small></div></div>`}).join('')}</div>
-<div class="nav2">${S.round>0?'<button class="btn ghost sm" id="back" type="button">Previous round</button>':''}${rv?`<button class="btn gold sm" id="next" type="button">${S.round==3?'Show final results':'Next round'}</button>`:'<button class="btn gold sm" id="reveal" type="button">Reveal results</button>'}</div>`};
+<div class="picks"><b style="font:700 14px Montserrat;color:var(--mute)">Enter each team's choice: the score appears at once</b>${[...Array(S.n).keys()].map(t=>{const left=stats(t,S.round).left,k0=S.picks[S.round][t],o0=k0==null?null:r.o[k0],now=stats(t,S.round+1);return `<div class="pick"><b>${esc(S.names[t])}</b><div>${r.o.map((o,k)=>`<button type="button" data-t="${t}" data-k="${k}" aria-pressed="${S.picks[S.round][t]==k}" ${o[1]>left?'disabled':''} aria-label="${esc(S.names[t])} chooses ${L[k]}">${L[k]}</button>`).join('')}<small>${o0?`<b class="gain">+${o0[2]} quality, +${o0[3]} audit, ${o0[1]} credits</b> · total ${now.score} pts`:`${left} credits left`}</small></div></div>`}).join('')}</div>
+<div class="nav2">${S.round>0?'<button class="btn ghost sm" id="back" type="button">Previous round</button>':''}<button class="btn gold sm" id="next" type="button">${S.round==3?'Show final results':'Next round'}</button></div>`};
 const all=()=>{drawNames();drawRound();drawBoard();put()};
 $('#round').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.k!=null){const t=+b.dataset.t,k=+b.dataset.k;S.picks[S.round][t]=S.picks[S.round][t]===k?null:k}
@@ -460,7 +459,6 @@ else if(b.id=='next'){S.round++;S.revealed=false}
 else if(b.id=='back'){S.round=Math.max(0,S.round-1);S.revealed=false;for(let r=S.round+1;r<4;r++)S.picks[r]=[]}
 else if(b.id=='again'){S={...def(),n:S.n,names:S.names}}
 drawRound();drawBoard();put();$('#round').scrollIntoView({block:'nearest'})});
-$('#nteams').onchange=e=>{S.n=+e.target.value;all()};
 $('#tnames').addEventListener('input',e=>{const i=+e.target.dataset.i;S.names[i]=e.target.value.slice(0,24)||`Team ${i+1}`;drawRound();drawBoard();put()});
 $('#restart').onclick=()=>{S={...def(),n:S.n,names:S.names};all()};
 all();
