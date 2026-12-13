@@ -228,6 +228,20 @@ input[type=range]{width:100%;accent-color:var(--green2);height:44px}
 .cquote p{color:#c8d6e4;margin-top:16px}
 .note{font-size:13px;color:var(--mute);margin:14px 0 0}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.node:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:end;background:var(--soft);border-radius:16px;padding:20px;margin-bottom:24px}
+@media(max-width:860px){.sform{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:5px}.f label{font:600 14px Inter;color:var(--ink)}
+.f input,.f select{width:100%;height:46px;border:1.5px solid #cfd8dc;border-radius:10px;padding:0 12px;font:500 16px Inter;color:var(--ink);background:#fff}
+.sopt{display:block;width:100%;text-align:start;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.sopt:hover:not(:disabled){border-color:var(--green)}
+.sopt:disabled{cursor:default}
+.sopt.me{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.sopt[disabled].dim{opacity:.45}
+.res{background:#e3f5ef;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:15.5px}
+.sent{margin-top:14px;font-size:15px}
+.sent.ok{color:#0b6b4f;font-weight:600}.sent.err{color:#a1271b}
+textarea.copy{width:100%;min-height:120px;font:13px/1.5 monospace;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+[hidden]{display:none!important}
 /* presenter mode */
 html.present .util,html.present header,html.present footer,html.present #toTop{display:none}
 html.present body{zoom:1.22}
@@ -273,10 +287,26 @@ html.present #present{position:fixed;top:12px;right:12px;z-index:60}
 
 <section class="band" id="sim">
 <div class="wrap">
-<p class="kick">Classroom simulation</p>
+<p class="kick">Simulation</p>
 <h2>You are the project team. You have 120 credits.</h2>
-<p class="lead">Choose your class below: the International class plays with 5 teams (or students), the Indonesian class with 4. Each round, teams discuss the problem, choose one option and tell the facilitator. The facilitator enters every team's choice, and the scores appear straight away. Higher data quality and audit readiness score points, and every 2 unspent credits add 1 point.</p>
+<p class="lead">Four decision rounds. Each option costs credits and raises data quality and audit readiness. Score = data quality + audit readiness + half of the credits you did not spend. Your score appears as soon as you choose.</p>
+<div class="seg" role="group" aria-label="Choose mode"><button type="button" id="mStu" aria-pressed="true">Student mode: each student on their own device</button><button type="button" id="mCls" aria-pressed="false">Classroom mode: lecturer's screen</button></div>
 
+<div id="stuMode">
+<form class="sform" id="sform">
+<div class="f"><label for="sName">Full name</label><input id="sName" required maxlength="80" autocomplete="name"></div>
+<div class="f"><label for="sNim">Student ID (NPM)</label><input id="sNim" required maxlength="30"></div>
+<div class="f"><label for="sCls">Class</label><select id="sCls" required><option value="">Choose…</option><option>International class</option><option>Indonesian class</option></select></div>
+<button class="btn gold" type="submit">Start</button>
+</form>
+<div class="game" id="sgame" hidden>
+<div class="roundbox" id="sround" aria-live="polite"></div>
+<aside class="board"><h3 style="margin-top:0" id="sWho"></h3><div id="sboard"></div><p class="note">Score = data quality + audit readiness + half of unspent credits.</p></aside>
+</div>
+</div>
+
+<div id="clsMode" hidden>
+<p class="note" style="margin:0 0 18px">For playing together in class: the lecturer (facilitator) shows this page on the projector, each team tells the lecturer its choice, and the lecturer clicks it in.</p>
 <div class="roles" id="roles"></div>
 <p class="note" style="margin:-14px 0 22px">Roles for a group of 5. In a group of 4, the Finance Director also takes the Internal Auditor role. If each student plays alone as one team, they think through all five roles.</p>
 
@@ -294,6 +324,7 @@ html.present #present{position:fixed;top:12px;right:12px;z-index:60}
 <div id="board"></div>
 <p class="note">Score = data quality + audit readiness + half of unspent credits.</p>
 </aside>
+</div>
 </div>
 </div>
 </section>
@@ -464,6 +495,37 @@ $('#tnames').addEventListener('input',e=>{const i=+e.target.dataset.i;S.names[i]
 document.querySelectorAll('.cls button').forEach(b=>b.onclick=()=>{S={...def(),n:+b.dataset.n,names:S.names};all()});
 $('#restart').onclick=()=>{S={...def(),n:S.n,names:S.names};all()};
 all();
+
+// mode switch
+const setMode=m=>{store.mode=m;save();$('#stuMode').hidden=m!='stu';$('#clsMode').hidden=m!='cls';$('#mStu').setAttribute('aria-pressed',m=='stu');$('#mCls').setAttribute('aria-pressed',m=='cls')};
+$('#mStu').onclick=()=>setMode('stu');$('#mCls').onclick=()=>setMode('cls');setMode(store.mode||'stu');
+
+// student mode
+const MAIL='https://formsubmit.co/ajax/diah.suryaningrum.ak@upnjatim.ac.id';
+let U=store.stu||null;
+const putU=()=>{store.stu=U;save()};
+const ust=upto=>{let c=0,dq=0,ar=0;for(let r=0;r<upto;r++){const k=U.picks[r];if(k==null)continue;const o=R[r].o[k];c+=o[1];dq+=o[2];ar+=o[3]}return{c,dq,ar,left:BUDGET-c,score:dq+ar+Math.floor((BUDGET-c)/2)}};
+const sBoard=()=>{const x=ust(4);$('#sWho').textContent=U.name;$('#sboard').innerHTML=`<div class="timer"><span style="font:800 48px/1 Montserrat">${x.score}</span><div class="note" style="color:#b8c8d8">points</div></div><div class="tm" style="margin-top:14px"><div><b>Data quality</b><span>${x.dq}</span></div><i><u style="width:${x.dq}%"></u></i></div><div class="tm"><div><b>Audit readiness</b><span>${x.ar}</span></div><i><u style="width:${x.ar}%"></u></i></div><div class="tm"><div><b>Credits left</b><span>${x.left} of ${BUDGET}</span></div><i><u style="width:${x.left/BUDGET*100}%"></u></i></div>`};
+const summary=()=>{const x=ust(4);return {name:U.name,nim:U.nim,cls:U.cls,score:x.score,dq:x.dq,ar:x.ar,left:x.left,choices:R.map((r,i)=>`${r.t}: ${U.picks[i]==null?'none':L[U.picks[i]]+'. '+r.o[U.picks[i]][0]}`)}};
+const sRound=()=>{
+if(U.round>=4){const m=summary();
+$('#sround').innerHTML=`<span class="rtag">Finished</span><h3>Your score: ${m.score} points</h3><p>The company's own path (option B in every round) scores 194 points.</p><ul class="attr">${m.choices.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${U.sent?'<p class="sent ok">Your score has been sent to your lecturer. Thank you!</p>':'<button class="btn gold" id="ssend" type="button">Send my score to the lecturer</button><div id="smsg" class="sent" aria-live="polite"></div>'}<div class="nav2"><button class="btn ghost sm" id="sback" type="button">Back to round 4</button><a class="btn ghost sm" href="#solution">See what the company did</a><button class="btn ghost sm" id="snew" type="button">New student</button></div>`;return}
+const r=R[U.round],k0=U.picks[U.round],left=ust(U.round).left;
+$('#sround').innerHTML=`<span class="rtag">Round ${U.round+1} of 4 · ${r.t}</span><h3>${r.q}</h3><div class="prompt">${r.p}</div><p class="note" style="margin:-6px 0 12px">You have ${left} credits left.</p><div class="opts">${r.o.map((o,k)=>`<button type="button" class="opt sopt ${k0==k?'me':''} ${k0!=null&&k!=k0?'dim':''} ${k0!=null&&k==r.best?'best':''}" data-k="${k}" ${k0!=null||o[1]>left?'disabled':''}><h4>${L[k]}. ${o[0]}<span>${o[1]} credits</span></h4>${k0!=null?`<p>${o[4]}</p><div class="fx"><span>Quality +${o[2]}</span><span>Audit readiness +${o[3]}</span>${k==r.best?'<span class="tc">Closest to the case</span>':''}</div>`:o[1]>left?'<p class="note" style="margin:4px 0 0">Not enough credits</p>':''}</button>`).join('')}</div>${k0!=null?`<div class="res">You chose <b>${L[k0]}</b>: +${r.o[k0][2]} quality, +${r.o[k0][3]} audit readiness, ${r.o[k0][1]} credits. Your score is now <b>${ust(U.round+1).score} points</b>.</div>`:''}<div class="nav2">${U.round>0?'<button class="btn ghost sm" id="sback" type="button">Previous round</button>':''}${k0!=null?`<button class="btn gold sm" id="snext" type="button">${U.round==3?'See my final score':'Next round'}</button>`:''}</div>`};
+const sAll=()=>{const on=!!U;if(!on){putU()}$('#sform').hidden=on;$('#sgame').hidden=!on;if(on){sRound();sBoard()}putU()};
+$('#sform').addEventListener('submit',e=>{e.preventDefault();U={name:$('#sName').value.trim(),nim:$('#sNim').value.trim(),cls:$('#sCls').value,picks:[],round:0,sent:false};sAll()});
+$('#sround').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.k!=null){U.picks[U.round]=+b.dataset.k}
+else if(b.id=='snext')U.round++;
+else if(b.id=='snew'){U=null;$('#sform').reset();sAll();return}
+else if(b.id=='sback'){U.round=Math.max(0,Math.min(U.round,4)-1);if(!U.sent)for(let r=U.round;r<4;r++)U.picks[r]=null}
+else if(b.id=='ssend'){const m=summary(),msg=$('#smsg');b.disabled=true;msg.className='sent';msg.textContent='Sending…';
+const data={_subject:`ESG simulation score: ${m.name} (${m.cls})`,_template:'table',_captcha:'false','Name':m.name,'Student ID':m.nim,'Class':m.cls,'Score':m.score,'Data quality':m.dq,'Audit readiness':m.ar,'Credits left':m.left,'Round 1':m.choices[0],'Round 2':m.choices[1],'Round 3':m.choices[2],'Round 4':m.choices[3],'Quiz':Object.keys(qd).length?`${qr} of ${Object.keys(qd).length} correct`:'not taken','Sent at':new Date().toLocaleString()};
+try{const res=await fetch(MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});const j=await res.json().catch(()=>({}));if(!res.ok||String(j.success)!='true')throw new Error(j.message||res.status);U.sent=true;putU();sRound()}
+catch(err){b.disabled=false;msg.className='sent err';msg.innerHTML='Sending failed. Check your internet and try again, or copy the text below and send it to your lecturer.<textarea class="copy" readonly></textarea>';msg.querySelector('textarea').value=Object.entries(data).filter(([k])=>k[0]!='_').map(([k,v])=>k+': '+v).join('\n')}
+return}
+sRound();sBoard();putU()});
+sAll();
 
 // timer
 let tl=300,tid=null;const tc=$('#tclock'),tg=$('#tgo');
