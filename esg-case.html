@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ESG Data Case Study | RISE GLOBAL</title>
+<meta name="claude:search" content="An interactive teaching case and classroom simulation on the RISE GLOBAL website about building ESG data infrastructure at a textile manufacturer. Teams play four decision rounds with a budget, scoreboard and timer, then explore the data pipeline, before and after data quality, a star schema and a Scope 3 supplier assurance slider, followed by a quiz and discussion questions. Clean white layout with navy and teal.">
+<meta name="description" content="Interactive case study and classroom simulation: building ESG data infrastructure at PT Tekstil Hijau Lestari. Data governance, internal control, IoT, supplier assurance, star schema and CAATs.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1d3b61;--navy2:#132a47;--green:#09a896;--green2:#078a7b;--gold:#f5b324;--ink:#1b2733;--mute:#55636f;--line:#e3e8ea;--soft:#f4f7f6;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;margin:0;letter-spacing:-.01em;line-height:1.12}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,7vw,104px)}
+.kick{font:700 13px/1.2 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green2);margin:0 0 12px}
+h2{font-size:clamp(30px,3.6vw,46px);color:var(--navy)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;white-space:nowrap;border:2px solid transparent;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:#1b1400}
+.gold:hover{background:#ffc43f}
+.line{border-color:currentColor}
+.link{font:700 15px Montserrat,sans-serif;color:var(--green2);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.link:hover{text-decoration:underline}
+/* utility + header */
+.util{background:var(--navy2);color:#d6e2ee;font-size:13px}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:8px}
+.util a{text-decoration:none;margin-left:20px}
+.util a:hover{color:#fff}
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:84px}
+.brand{margin-right:auto;display:block}
+.brand img{height:58px;width:auto}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font:600 15px Montserrat,sans-serif;color:var(--navy);padding:8px 0;border-bottom:3px solid transparent}
+.links a:hover{border-color:var(--gold)}
+#menu{display:none;background:none;border:1.5px solid var(--navy);color:var(--navy);border-radius:999px;height:42px;padding:0 16px;font:700 14px Montserrat}
+@media(max-width:1040px){.links{display:none;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;background:#fff;padding:8px max(5vw,16px) 20px;box-shadow:0 12px 20px #0002}.links.open{display:flex}.links a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}#menu{display:block}.nav>.btn{display:none}}
+@media(max-width:600px){.util{display:none}.nav{height:70px}.brand img{height:46px}.links{top:70px}}
+/* dropdown */
+.links{align-items:center}
+.dd{position:relative}
+.dd>button{background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;font:600 15px Montserrat,sans-serif;color:var(--navy);padding:8px 0;display:flex;align-items:center;gap:6px}
+.dd>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.dd>button:hover,.dd.on>button{border-color:var(--gold)}
+.sub{list-style:none;margin:0;padding:8px;position:absolute;top:100%;left:-12px;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px #1d3b611f;display:none;z-index:40}
+.dd:hover .sub,.dd:focus-within .sub,.dd.open .sub{display:block}
+.links .sub a{display:block;padding:10px 12px;border:0;border-radius:8px;font-size:14.5px}
+.links .sub a:hover{background:var(--soft)}
+.sub small{display:block;font:400 12.5px Inter,sans-serif;color:var(--mute);margin-top:2px}
+@media(max-width:1040px){.dd>button{display:block;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}.dd>button::after{display:none}.sub{display:block;position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}.links .sub a{padding:12px 0;border-bottom:1px solid var(--line);border-radius:0}}
+
+/* footer */
+footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-block:64px 40px}
+.fgrid img{height:64px;width:auto;margin-bottom:16px}
+.fgrid h4{font:700 14px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:6px 0 14px}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fgrid a{text-decoration:none}
+.fgrid a:hover{color:#fff;text-decoration:underline}
+.soc{display:flex;gap:10px;margin-top:18px}
+.soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font:700 12px Inter}
+.fb{border-top:1px solid #ffffff1f;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px;font-size:13px}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* case page */
+.case{--acc:#c2413b;--teal:var(--green2)}
+.case p{max-width:70ch}
+.band.soft{background:var(--soft)}
+.chero{background:var(--soft);border-bottom:1px solid var(--line)}
+.chero .g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+@media(max-width:900px){.chero .g{grid-template-columns:minmax(0,1fr)}}
+.chero h1{font-size:clamp(32px,4.2vw,52px);color:var(--navy);line-height:1.08}
+.chero .lead{margin:18px 0 0}
+.steps{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;margin:24px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:center;font:600 15px Montserrat,sans-serif;color:var(--navy)}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.steps a{text-decoration:none}.steps a:hover{text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.line{color:var(--navy)}
+button.btn{cursor:pointer}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--navy)}
+#case{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gapcard{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:14px;padding:18px}
+.gapcard p{margin:6px 0 0;font-size:15px}
+.gapcard.big{grid-column:1/-1;border-left-color:var(--acc)}
+.gapcard.big b{color:var(--acc)}
+html{scroll-padding-top:100px}
+.pick button[aria-pressed=true]:disabled{opacity:1}
+.gk{font:700 14px Montserrat;color:var(--navy)}
+.gapcard.big .gk{color:var(--acc)}
+h2+.lead,h2+p{margin-top:14px}
+/* sim */
+.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:28px 0}
+@media(max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.roles{grid-template-columns:minmax(0,1fr)}}
+.roles div{background:var(--soft);border-radius:14px;padding:16px}
+.roles h3{font-size:15px;color:var(--navy);margin-bottom:4px}
+.roles p{margin:0;font-size:14px;color:var(--mute)}
+.setup{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
+.setup select,.tnames input{height:44px;border:1.5px solid #cfd8dc;border-radius:10px;padding:0 10px;font:500 16px Inter;color:var(--ink);background:#fff}
+.tnames{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.tnames input{width:9.5em}
+@media(max-width:600px){.tnames{flex-basis:100%}.tnames input{width:calc(50% - 4px)}}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start}
+@media(max-width:980px){.game{grid-template-columns:minmax(0,1fr)}}
+.roundbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,30px)}
+.rtag{font:700 13px Montserrat;color:var(--green2)}
+.roundbox h3{font-size:clamp(22px,2.4vw,28px);color:var(--navy);margin:6px 0 10px}
+.prompt{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+.opt.best{border-color:var(--green)}
+.opt h4{margin:0;font:700 16px Montserrat;color:var(--navy);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.opt h4 span{font:600 14px Inter;color:var(--mute)}
+.opt p{margin:6px 0 0;font-size:15px}
+.fx{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fx span{font:600 13px Inter;background:var(--soft);border-radius:99px;padding:3px 10px}
+.fx .tc{background:#e3f5ef;color:#0b6b4f}
+.picks{margin-top:20px;display:grid;gap:8px}
+.pick{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;align-items:center}
+.pick b{font:700 14px Montserrat;color:var(--navy);overflow-wrap:anywhere}
+.pick div{display:flex;gap:6px;flex-wrap:wrap}
+.pick button{min-width:48px;height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:700 15px Montserrat;color:var(--navy);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pick button:disabled{opacity:.35;cursor:not-allowed}
+.pick small{color:var(--mute);font-size:13px;align-self:center}
+.nav2{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.board{background:var(--navy);color:#fff;border-radius:18px;padding:20px}
+.board h3{font-size:17px;margin:18px 0 10px}
+.board .note{color:#b8c8d8}
+.timer{text-align:center}
+#tclock{font:800 48px/1 Montserrat;font-variant-numeric:tabular-nums}
+#tclock.end{color:var(--gold)}
+.trow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.trow button{height:40px;padding:0 12px;border-radius:99px;border:1.5px solid #ffffff40;background:none;color:#fff;font:600 14px Inter;cursor:pointer}
+.trow #tgo{background:var(--gold);color:#1b1400;border-color:var(--gold)}
+.tm{margin:0 0 12px}
+.tm div{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.tm div b{overflow-wrap:anywhere}
+.tm i{display:block;height:8px;border-radius:4px;background:#ffffff26;margin-top:5px;overflow:hidden}
+.tm i u{display:block;height:100%;background:var(--green);transition:width .5s}
+.tm small{color:#b8c8d8;font-size:12.5px}
+.tm.lead1 b{color:var(--gold)}
+.debrief table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.debrief th,.debrief td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start}
+.debrief thead th{font:700 13px Montserrat;color:var(--mute)}
+/* pipeline */
+.pgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,48px);align-items:center}
+@media(max-width:980px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pipe{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.pipe svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}.node rect{fill:#fff;stroke:#cfd8dc;stroke-width:1.5}
+.node text{fill:var(--navy);font:600 13px Inter}.node .s{font-weight:400;fill:var(--mute);font-size:11.5px}
+.node:hover rect{stroke:var(--green)}.node.on rect{fill:var(--navy);stroke:var(--navy)}.node.on text{fill:#fff}
+.node:focus{outline:none}.node:focus-visible rect{stroke:var(--gold);stroke-width:3}
+.flow{stroke:var(--green);stroke-width:2;fill:none;stroke-dasharray:6 5;animation:d 1.2s linear infinite}
+@keyframes d{to{stroke-dashoffset:-22}}
+.lane{fill:var(--mute);font:700 12px Montserrat}
+.info{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px;min-height:150px}
+.info h3{font-size:19px;color:var(--navy);margin-bottom:6px}.info p{margin:0 0 8px;font-size:15.5px}.ref{font:600 13.5px Inter;color:var(--green2)}
+/* streams */
+.seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:4px;gap:4px;margin:20px 0 26px}
+.seg button{border:0;background:none;color:var(--navy);padding:10px 20px;border-radius:99px;font:700 14px Montserrat;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.st{border-top:4px solid var(--navy);padding-top:14px}
+.st.gap{border-color:var(--acc)}
+.st h3{font-size:19px;color:var(--navy)}
+.st .how{font-size:15px;min-height:4.8em;margin:8px 0}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:13.5px;margin:7px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--green);transition:width .5s}
+.bar i b.lo{background:var(--acc)}
+.bar span:last-child{text-align:end;font-weight:600}
+/* star */
+.star{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:end}
+@media(max-width:980px){.star{grid-template-columns:minmax(0,1fr)}}
+.sch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sch button{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;color:var(--navy);text-align:start;min-height:64px;font:700 14px Montserrat;cursor:pointer;overflow-wrap:anywhere}
+.sch button small{display:block;color:var(--mute);font:400 12.5px Inter}
+.sch button.fact{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sch button.fact small{color:#c8d6e4}
+.sch button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+.attr{list-style:none;padding:0;margin:8px 0 12px}.attr li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.attr code{font-size:13.5px;background:var(--soft);padding:1px 6px;border-radius:4px}
+/* scope3 */
+.sim{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:26px}
+@media(max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}}
+input[type=range]{width:100%;accent-color:var(--green2);height:44px}
+.bignum{font:800 56px/1 Montserrat;color:var(--green2);margin-top:8px}
+#cmt{font-size:15.5px}
+.sup{display:flex;align-items:flex-end;gap:2px;height:200px;border-bottom:1px solid var(--line)}
+.sup i{flex:1;background:var(--line);border-radius:3px 3px 0 0;transition:background .2s}
+.sup i.a{background:var(--green2)}
+.leg{display:flex;gap:18px;font-size:13.5px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--line)}
+.leg span.a::before{background:var(--green2)}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;background:#fff}
+.q h3{font-size:17px;color:var(--navy)}
+.q .qo{display:grid;gap:8px;margin-top:12px}
+.q .qo button{text-align:start;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:44px;font:500 15.5px Inter;cursor:pointer}
+.q .qo button:hover{border-color:var(--green)}
+.q .qo button.ok{border-color:var(--green);background:#e3f5ef}
+.q .qo button.no{border-color:var(--acc);background:#fde8e6}
+.fbk{margin-top:10px;font-size:15px;display:none}.fbk.show{display:block}
+.score{font:700 18px Inter;color:var(--green2);margin-left:8px}
+.dq{counter-reset:n;list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px}
+@media(max-width:760px){.dq{grid-template-columns:minmax(0,1fr)}}
+.dq li{counter-increment:n;padding-inline-start:46px;position:relative}
+.dq li::before{content:counter(n);position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--green2);font:800 15px/32px Montserrat;text-align:center}
+.cquote{background:var(--navy);color:#fff;padding-block:clamp(48px,6vw,88px)}
+.cquote blockquote{margin:0;font:700 clamp(22px,2.6vw,32px)/1.35 Montserrat;max-width:52ch}
+.cquote p{color:#c8d6e4;margin-top:16px}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.node:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* presenter mode */
+html.present .util,html.present header,html.present footer,html.present #toTop{display:none}
+html.present body{zoom:1.22}
+html.present #present{position:fixed;top:12px;right:12px;z-index:60}
+</style>
+</head>
+<body>
+
+<div class="util"><div class="wrap"><span>A Global Youth Movement</span><span><a href="index.html#about">About</a><a href="conference.html">Conference</a><a href="index.html#publications">Publications</a><a href="https://dhsjournal.id/index.php/RiseGlobal/en/index" target="_blank" rel="noopener">Proceedings</a><a href="index.html#sdgs">Global Network</a><a href="index.html#join">Contact</a></span></div></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="RISE GLOBAL home"><img src="img/logo.svg" alt="RISE GLOBAL"></a>
+    <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="links" id="links">
+      <li><a href="index.html#values">Core Values</a></li>
+      <li><a href="index.html#programs">Our Programs</a></li>
+      <li><a href="index.html#activities">Activities</a></li>
+      <li><a href="index.html#publications">Publications</a></li>
+    </ul>
+    <a class="btn gold" href="join.html">Join Us</a>
+  </div>
+</header>
+
+
+<main class="case">
+<section class="chero">
+<div class="wrap g">
+<div>
+<p class="kick">Case study · Classroom simulation</p>
+<h1>Building ESG data infrastructure at PT Tekstil Hijau Lestari</h1>
+<p class="lead">A textile manufacturer faces new mandatory ESG disclosure requirements from a major international buyer. When the project starts, its emissions and energy data turn out to be fragmented. Your team must decide how to fix it.</p>
+<ol class="steps"><li><a href="#case">Read the case</a></li><li><a href="#sim">Play 4 decision rounds</a></li><li><a href="#solution">Reveal what the company did</a></li><li><a href="#quiz">Quiz and discuss</a></li></ol>
+<div class="row"><button class="btn gold" id="present" type="button" aria-pressed="false">Presenter mode</button><a class="btn line" href="#sim">Start the simulation</a></div>
+</div>
+<div id="case">
+<div class="gapcard"><span class="gk">Electricity</span><p>Monthly utility bills, keyed by hand into a spreadsheet.</p></div>
+<div class="gapcard"><span class="gk">Water</span><p>Estimated rather than metered at several older facilities.</p></div>
+<div class="gapcard big"><span class="gk">Scope 3 · largest gap</span><p>No systematic way to collect emissions data from about <b>40</b> fabric and raw-material suppliers, whose practices make up the majority of the product's lifecycle footprint.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="sim">
+<div class="wrap">
+<p class="kick">Classroom simulation</p>
+<h2>You are the project team. You have 120 credits.</h2>
+<p class="lead">Split the class into teams of four or five. Each round, teams discuss the problem, choose one option and tell the facilitator. The facilitator records every team's choice, then reveals the results. Higher data quality and audit readiness score points, and every 2 unspent credits add 1 point.</p>
+
+<div class="roles" id="roles"></div>
+
+<div class="setup">
+<label for="nteams"><b>Number of teams</b></label>
+<select id="nteams"></select>
+<div class="tnames" id="tnames"></div>
+<button class="btn ghost sm" id="restart" type="button">Restart simulation</button>
+</div>
+
+<div class="game">
+<div class="roundbox" id="round" aria-live="polite"></div>
+<aside class="board">
+<div class="timer"><span id="tclock">05:00</span><div class="trow"><button type="button" data-m="3">3 min</button><button type="button" data-m="5">5 min</button><button type="button" data-m="10">10 min</button><button type="button" id="tgo">Start</button></div></div>
+<h3>Scoreboard</h3>
+<div id="board"></div>
+<p class="note">Score = data quality + audit readiness + half of unspent credits.</p>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="solution">
+<div class="wrap pgrid">
+<div>
+<p class="kick">Reveal · What the company did</p>
+<h2>A finance-led data pipeline</h2>
+<p>Applying the layered architecture principles of the Chapter 9 data warehouse discussion, the finance-led ESG reporting project built a dedicated pipeline. Click each box to see what it does and which concept it applies.</p>
+<div class="info" id="pinfo" aria-live="polite"></div>
+</div>
+<div class="pipe"><svg id="pv" viewBox="0 0 720 390" role="group" aria-label="ESG data pipeline. Select a box to learn more."></svg></div>
+</div>
+</section>
+
+<section class="band" id="gaps">
+<div class="wrap">
+<p class="kick">Data quality</p>
+<h2>Before and after, stream by stream</h2>
+<p class="lead">Switch between the situation the company found and the controls it built. Scores are illustrative ratings for class discussion, not figures from the company.</p>
+<div class="seg" role="group" aria-label="Show situation"><button id="bBefore" type="button" aria-pressed="true">Before the project</button><button id="bAfter" type="button" aria-pressed="false">After the project</button></div>
+<div class="cols" id="streams"></div>
+</div>
+</section>
+
+<section class="band soft" id="schema">
+<div class="wrap star">
+<div>
+<p class="kick">Section 9.2 · Star schema</p>
+<h2>The same discipline as the financial data warehouse</h2>
+<p>All data flows into one ESG data warehouse. A single fact table holds every measurement; dimensions describe it. This lets disclosures be consistently defined, reconciled and, later, tested by an auditor. Click a table.</p>
+<div class="sch" id="sch"></div>
+</div>
+<div class="info" id="sinfo" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="band" id="scope3">
+<div class="wrap">
+<p class="kick">Section 7.5 · Third-party assurance</p>
+<h2>Where should assurance stop?</h2>
+<p class="lead">Every supplier submits data once a year on a standard template. The largest suppliers must also provide independently assured data, extending the SOC-report idea to ESG. Move the slider to choose how many suppliers must be assured.</p>
+<div class="sim">
+<div>
+<label for="rng"><b>Suppliers required to give assured data: <span id="nv">8</span> of 40</b></label>
+<input type="range" id="rng" min="0" max="40" value="8">
+<div class="bignum" id="cov">0%</div>
+<p class="note" style="margin-top:4px">of estimated Scope 3 emissions covered by assured data</p>
+<p id="cmt"></p>
+</div>
+<div>
+<div class="sup" id="sup" aria-hidden="true"></div>
+<div class="leg"><span class="a">Assured data required</span><span>Template submission only</span></div>
+<p class="note">40 suppliers ranked by estimated emissions. The distribution is illustrative sample data.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="quiz">
+<div class="wrap">
+<p class="kick">Test yourself</p>
+<h2>Five questions on the case <span class="score" id="score"></span></h2>
+<div id="qs"></div>
+<button class="btn ghost sm" id="qreset" type="button">Start the quiz again</button>
+</div>
+</section>
+
+<section class="band" id="discuss">
+<div class="wrap">
+<p class="kick">Discussion</p>
+<h2>Questions for the class</h2>
+<ol class="dq">
+<li>Why was this project led by finance rather than by the sustainability or IT team? What would have been lost otherwise?</li>
+<li>Electricity data came from bills keyed into a spreadsheet. List the errors this can create, and the control that would catch each one.</li>
+<li>Estimated water data may be reasonable but cannot be tested. Explain the difference between a reasonable estimate and auditable evidence.</li>
+<li>How would you decide which suppliers count as "largest"? Consider spend, emissions, risk and the supplier's own capability.</li>
+<li>Compare a SOC report on a service organisation with assured supplier ESG data. What does each assure, and what does each leave out?</li>
+<li>Design two CAATs-based full-population tests an auditor could run on the ESG fact table.</li>
+<li>Which data governance roles (owner, steward, reviewer) would you assign to each data stream?</li>
+<li>Which lessons from this case apply to a small business with only five suppliers?</li>
+</ol>
+</div>
+</section>
+
+<section class="cquote">
+<div class="wrap">
+<blockquote>“This was never really a sustainability project or an IT project on its own. It was a data governance and internal control project, wearing an ESG label, using exactly the same discipline we already apply to financial reporting.”</blockquote>
+<p>The company's finance director, project sponsor</p>
+<p class="note" style="color:#b8c8d8">Section references follow the source text: IoT monitoring (14.1), third-party assurance (7.5), star schema (9.2) and CAATs (Chapter 7). Simulation costs, scores and supplier figures are illustrative, for teaching.</p>
+</div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <img src="img/logo-white.svg" alt="RISE GLOBAL">
+      <p>Building Character. Empowering Youth. Serving Humanity.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="index.html#about">About</a></li><li><a href="index.html#programs">Our Programs</a></li><li><a href="index.html#activities">Activities</a></li><li><a href="conference.html">Conference</a></li></ul></div>
+    <div><h4>Learn</h4><ul><li><a href="index.html#publications">Publications</a></li><li><a href="https://dhsjournal.id/index.php/index/en" target="_blank" rel="noopener">DHS Journal</a></li><li><a href="umkm.html">UMKM Business Check</a></li><li><a href="esg-case.html">ESG Data Case Study</a></li></ul></div>
+    <div><h4>Get Involved</h4><ul><li><a href="join.html">Join Us</a></li><li><a href="index.html#programs">Programs</a></li></ul></div>
+  </div>
+  <div class="wrap fb"><span>Institutional support: PT Global Digital Sains Tekno</span><span>© 2026 RISE GLOBAL. All rights reserved.</span></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('esgCase')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('esgCase',JSON.stringify(store))}catch(e){}};
+
+// presenter mode
+const pb=$('#present');
+pb.onclick=()=>{const on=document.documentElement.classList.toggle('present');pb.setAttribute('aria-pressed',on);pb.textContent=on?'Exit presenter mode':'Presenter mode'};
+
+// roles
+const ROLES=[['Finance Director','Chairs the team, owns the budget and the final decision.'],['Sustainability Officer','Knows what the buyer requires and how Scope 1, 2 and 3 are defined.'],['IT and Data Lead','Judges what systems, sensors and data models can deliver.'],['Procurement Manager','Speaks for the 40 suppliers: what they can and cannot provide.'],['Internal Auditor','Asks of every option: could an auditor test this?']];
+$('#roles').innerHTML=ROLES.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
+
+// simulation
+const BUDGET=120;
+const R=[
+{t:'Electricity',q:'Electricity use comes from monthly utility bills typed by hand into a spreadsheet. What do you do?',p:'Discuss: which errors can manual entry create, and how would anyone find them later?',o:[
+['Keep the spreadsheet, add a second-person monthly review',5,8,8,'Catches some typing errors, but the number is still a manual copy with a weak audit trail.'],
+['Automate meter readings and reconcile them to the bills each month',20,22,22,'Data arrives automatically with a timestamp, and reconciliation to bills is a control an auditor can re-perform.'],
+['Ask a consultant to estimate electricity from production volume',10,3,0,'Replaces real data with an estimate. Cheaper than metering, but less reliable than the bills you already have.']],best:1},
+{t:'Water',q:'Several older facilities estimate their water use instead of metering it. What do you do?',p:'Discuss: what is the difference between a reasonable estimate and auditable evidence?',o:[
+['Keep the estimates, but managers sign them off',4,3,2,'Adds accountability, but a signature does not turn an estimate into a measurement.'],
+['Install IoT monitoring at every facility lacking automated metering',25,25,20,'This is what the company did (Section 14.1): measured, timestamped and traceable data closes the estimated-not-measured gap.'],
+['Meter only the largest older facility',12,14,10,'A partial fix: the biggest site is measured, the rest stay estimated.']],best:1},
+{t:'Scope 3 suppliers',q:'About 40 suppliers make up most of the product footprint, and you have no data from them. What do you do?',p:'Discuss: how much assurance is enough, and who should pay for it?',o:[
+['Use industry-average emission factors for all suppliers',5,6,4,'Quick and cheap, but it says nothing about your actual suppliers and cannot show improvement.'],
+['Standard template and annual submission for all; assured data from the largest suppliers',30,25,26,'This is what the company did: comparable data from everyone, independent assurance where most of the footprint sits, like a SOC report (Section 7.5).'],
+['Require independently assured data from all 40 suppliers',55,28,30,'The most reliable, but very costly and hard for small suppliers. Small gain over targeting the largest.']],best:1},
+{t:'Where the data lives',q:'Data now arrives from meters, bills and suppliers. Where and how do you store it for reporting?',p:'Discuss: could an auditor test every record, and trace each one back to its source?',o:[
+['Keep departmental spreadsheets and consolidate at year-end',0,0,0,'Costs nothing now, but definitions drift between files and nothing reconciles.'],
+['A dedicated ESG data warehouse, star schema, source link on every row',25,20,24,'This is what the company did (Section 9.2): consistent definitions, reconciliation, and a full population ready for CAATs testing (Chapter 7).'],
+['A BI dashboard connected to the existing spreadsheets',10,6,4,'Looks impressive, but a dashboard on top of weak data is still weak data.']],best:1}];
+const L='ABC';
+const def=()=>({n:4,names:['Team 1','Team 2','Team 3','Team 4','Team 5','Team 6'],round:0,revealed:false,picks:[[],[],[],[]]});
+let S=store.sim&&store.sim.picks?store.sim:def();
+const put=()=>{store.sim=S;save()};
+$('#nteams').innerHTML=[2,3,4,5,6].map(n=>`<option value="${n}">${n} teams</option>`).join('');
+const stats=(t,upto)=>{let c=0,dq=0,ar=0;for(let r=0;r<upto;r++){const k=S.picks[r][t];if(k==null)continue;const o=R[r].o[k];c+=o[1];dq+=o[2];ar+=o[3]}return{c,dq,ar,left:BUDGET-c,score:dq+ar+Math.floor((BUDGET-c)/2)}};
+const doneUpto=()=>S.round+(S.revealed?1:0);
+const drawNames=()=>{$('#nteams').value=S.n;$('#tnames').innerHTML=S.names.slice(0,S.n).map((n,i)=>`<input aria-label="Name of team ${i+1}" data-i="${i}" value="${esc(n)}">`).join('')};
+const drawBoard=()=>{const u=Math.min(doneUpto(),4);const rows=[...Array(S.n).keys()].map(t=>({t,...stats(t,u)}));const top=Math.max(...rows.map(r=>r.score));
+$('#board').innerHTML=rows.sort((a,b)=>b.score-a.score).map(r=>`<div class="tm ${r.score==top&&u>0?'lead1':''}"><div><b>${esc(S.names[r.t])}</b><span>${r.score} pts</span></div><i><u style="width:${Math.min(100,r.score/2)}%"></u></i><small>Quality ${r.dq} · Audit readiness ${r.ar} · Credits left ${r.left}</small></div>`).join('')};
+const drawRound=()=>{
+if(S.round>=4){const rows=[...Array(S.n).keys()].map(t=>({t,...stats(t,4)})).sort((a,b)=>b.score-a.score);
+$('#round').innerHTML=`<div class="debrief"><span class="rtag">Debrief</span><h3>${esc(S.names[rows[0].t])} wins with ${rows[0].score} points</h3><p>The company's own path (option B in every round) costs 100 credits and scores 194 points. Compare each team's choices with it.</p><div style="overflow-x:auto"><table><thead><tr><th>Team</th>${R.map(r=>`<th>${r.t}</th>`).join('')}<th>Points</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(S.names[x.t])}</td>${R.map((r,i)=>`<td>${S.picks[i][x.t]==null?'none':L[S.picks[i][x.t]]}</td>`).join('')}<td><b>${x.score}</b></td></tr>`).join('')}<tr><td><i>The company</i></td>${R.map(()=>'<td>B</td>').join('')}<td><b>194</b></td></tr></tbody></table></div><p style="margin-top:14px">Next, open the <a href="#solution">pipeline</a> to see how the company's choices fit together.</p><div class="nav2"><button class="btn ghost sm" id="back" type="button">Back to round 4</button><button class="btn gold sm" id="again" type="button">Play again</button></div></div>`;return}
+const r=R[S.round],rv=S.revealed;
+$('#round').innerHTML=`<span class="rtag">Round ${S.round+1} of 4 · ${r.t}</span><h3>${r.q}</h3><div class="prompt">${r.p}</div><div class="opts">${r.o.map((o,k)=>`<div class="opt ${rv&&k==r.best?'best':''}"><h4>${L[k]}. ${o[0]}<span>${o[1]} credits</span></h4>${rv?`<p>${o[4]}</p><div class="fx"><span>Quality +${o[2]}</span><span>Audit readiness +${o[3]}</span>${k==r.best?'<span class="tc">Closest to the case</span>':''}</div>`:''}</div>`).join('')}</div>
+<div class="picks"><b style="font:700 14px Montserrat;color:var(--mute)">Record each team's choice</b>${[...Array(S.n).keys()].map(t=>{const left=stats(t,S.round).left;return `<div class="pick"><b>${esc(S.names[t])}</b><div>${r.o.map((o,k)=>`<button type="button" data-t="${t}" data-k="${k}" aria-pressed="${S.picks[S.round][t]==k}" ${rv||o[1]>left?'disabled':''} aria-label="${esc(S.names[t])} chooses ${L[k]}">${L[k]}</button>`).join('')}<small>${left} credits left</small></div></div>`}).join('')}</div>
+<div class="nav2">${S.round>0?'<button class="btn ghost sm" id="back" type="button">Previous round</button>':''}${rv?`<button class="btn gold sm" id="next" type="button">${S.round==3?'Show final results':'Next round'}</button>`:'<button class="btn gold sm" id="reveal" type="button">Reveal results</button>'}</div>`};
+const all=()=>{drawNames();drawRound();drawBoard();put()};
+$('#round').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.k!=null){const t=+b.dataset.t,k=+b.dataset.k;S.picks[S.round][t]=S.picks[S.round][t]===k?null:k}
+else if(b.id=='reveal')S.revealed=true;
+else if(b.id=='next'){S.round++;S.revealed=false}
+else if(b.id=='back'){S.round=Math.max(0,S.round-1);S.revealed=false;for(let r=S.round+1;r<4;r++)S.picks[r]=[]}
+else if(b.id=='again'){S={...def(),n:S.n,names:S.names}}
+drawRound();drawBoard();put();$('#round').scrollIntoView({block:'nearest'})});
+$('#nteams').onchange=e=>{S.n=+e.target.value;all()};
+$('#tnames').addEventListener('input',e=>{const i=+e.target.dataset.i;S.names[i]=e.target.value.slice(0,24)||`Team ${i+1}`;drawRound();drawBoard();put()});
+$('#restart').onclick=()=>{S={...def(),n:S.n,names:S.names};all()};
+all();
+
+// timer
+let tl=300,tid=null;const tc=$('#tclock'),tg=$('#tgo');
+const fmt=()=>{tc.textContent=String(Math.floor(tl/60)).padStart(2,'0')+':'+String(tl%60).padStart(2,'0');tc.classList.toggle('end',tl==0)};
+const stop=()=>{clearInterval(tid);tid=null;tg.textContent='Start'};
+document.querySelectorAll('.trow [data-m]').forEach(b=>b.onclick=()=>{stop();tl=b.dataset.m*60;fmt()});
+tg.onclick=()=>{if(tid){stop();return}if(tl==0)tl=300;tg.textContent='Pause';tid=setInterval(()=>{tl--;fmt();if(tl<=0){tl=0;fmt();stop()}},1000)};fmt();
+
+// pipeline
+const N=[
+{id:'bills',x:6,y:34,w:220,t:'Utility bills',s:'Electricity, monthly',h:'Electricity from monthly bills',p:'Electricity consumption came from monthly utility bills typed by hand into a spreadsheet. The figures were real, but the process was slow, error-prone and hard to trace back to a source.',r:'Starting point · manual entry, weak audit trail'},
+{id:'iot',x:6,y:120,w:220,t:'IoT utility monitoring',s:'Sites without automated meters',h:'IoT-based utility monitoring',p:'Sensors were installed at facilities lacking automated metering. Readings arrive automatically with a timestamp, so usage is measured rather than estimated.',r:'Section 14.1 · closes the estimated-not-measured gap'},
+{id:'sup',x:6,y:206,w:220,t:'Supplier data template',s:'~40 suppliers, every year',h:'Standard supplier data template',p:'Every fabric and raw-material supplier must submit ESG data once a year on one standard template, so the numbers are comparable and complete. This is where most of the product footprint (Scope 3) sits.',r:'Addresses the Scope 3 gap'},
+{id:'assure',x:6,y:292,w:220,t:'Assured supplier data',s:'Largest suppliers only',h:'Independent assurance from the largest suppliers',p:'The largest suppliers must provide independently assured data. This extends the SOC-report concept: rely on a third party\'s tested work instead of taking a number at face value.',r:'Section 7.5 · third-party assurance in a new domain'},
+{id:'val',x:262,y:163,w:180,t:'Validation and controls',s:'Before data is loaded',h:'Validation and internal controls',p:'Before loading, the familiar finance controls apply: completeness checks, range and reasonableness tests, reconciliation to bills and invoices, and reviewer sign-off. (Example controls for discussion.)',r:'Same internal control discipline as financial reporting'},
+{id:'dw',x:480,y:120,w:230,t:'ESG data warehouse',s:'Star schema',h:'Dedicated ESG data warehouse',p:'All collected data flows into one warehouse modeled with star-schema discipline, so each disclosed number has one consistent definition and can be reconciled to its source.',r:'Chapter 9 · Section 9.2 star schema'},
+{id:'rep',x:480,y:206,w:230,t:'ESG disclosure',s:'For the international buyer',h:'Consistent disclosures',p:'Reports for the buyer come from the warehouse, not from scattered spreadsheets, so the same question always gives the same answer.',r:'Consistently defined and reconciled'},
+{id:'aud',x:480,y:292,w:230,t:'Future independent auditor',s:'CAATs on the full population',h:'Ready for mandatory assurance',p:'Anticipating future mandatory assurance, the data is structured so an independent auditor can test the full population with CAATs instead of a small sample.',r:'Chapter 7 · CAATs-based full-population testing'}];
+const H=60,g=id=>N.find(n=>n.id==id),svg=$('#pv');
+const cur=(a,b)=>{const A=g(a),B=g(b),x1=A.x+A.w,y1=A.y+H/2,x2=B.x,y2=B.y+H/2,m=(x1+x2)/2;return `<path class="flow" d="M${x1} ${y1} C${m} ${y1},${m} ${y2},${x2} ${y2}"/>`};
+const dn=(a,b)=>{const A=g(a),B=g(b);return `<path class="flow" d="M${A.x+A.w/2} ${A.y+H} V${B.y}"/>`};
+svg.innerHTML=[['Sources',6],['Controls',262],['Warehouse and use',480]].map(l=>`<text class="lane" x="${l[1]}" y="20">${l[0]}</text>`).join('')+['bills','iot','sup','assure'].map(s=>cur(s,'val')).join('')+cur('val','dw')+dn('dw','rep')+dn('rep','aud')+N.map(n=>`<g class="node" tabindex="0" role="button" data-id="${n.id}" aria-label="${n.t}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${H}" rx="10"/><text x="${n.x+14}" y="${n.y+25}">${n.t}</text><text class="s" x="${n.x+14}" y="${n.y+44}">${n.s}</text></g>`).join('');
+const pick=id=>{const n=g(id);svg.querySelectorAll('.node').forEach(x=>x.classList.toggle('on',x.dataset.id==id));$('#pinfo').innerHTML=`<h3>${n.h}</h3><p>${n.p}</p><div class="ref">${n.r}</div>`};
+svg.addEventListener('click',e=>{const x=e.target.closest('.node');if(x)pick(x.dataset.id)});
+svg.addEventListener('keydown',e=>{const x=e.target.closest('.node');if(x&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(x.dataset.id)}});
+pick('iot');
+
+// streams
+const D=['Completeness','Accuracy','Timeliness','Auditability'];
+const ST=[
+{t:'Electricity',b:'Monthly utility bills manually entered into a spreadsheet.',a:'Automated readings where meters were missing, reconciled to bills before loading into the warehouse.',sb:[80,55,35,30],sa:[95,90,90,85]},
+{t:'Water',b:'Estimated rather than metered at several older facilities.',a:'IoT monitoring at facilities lacking automated metering: measured, timestamped and traceable.',sb:[60,30,40,15],sa:[95,90,95,85]},
+{t:'Scope 3 suppliers',gap:1,b:'No systematic way to collect emissions data from about 40 suppliers, the largest part of the footprint.',a:'Standard template and annual submission for all; independently assured data from the largest suppliers.',sb:[5,10,5,5],sa:[85,70,60,75]}];
+const drawS=af=>{$('#streams').innerHTML=ST.map(s=>{const sc=af?s.sa:s.sb;return `<div class="st ${s.gap&&!af?'gap':''}"><h3>${s.t}</h3><p class="how">${af?s.a:s.b}</p>${D.map((d,i)=>`<div class="bar"><span>${d}</span><i><b class="${sc[i]<50?'lo':''}" style="width:${sc[i]}%"></b></i><span>${sc[i]}</span></div>`).join('')}</div>`}).join('');$('#bBefore').setAttribute('aria-pressed',!af);$('#bAfter').setAttribute('aria-pressed',af)};
+$('#bBefore').onclick=()=>drawS(false);$('#bAfter').onclick=()=>drawS(true);drawS(false);
+
+// star schema
+const T=[
+{id:'date',r:1,c:1,t:'Dim_Date',s:'When',a:['<code>date_key</code>, day, month, quarter, fiscal year'],w:'ESG figures follow the same fiscal periods as the financial statements, so totals reconcile period by period.'},
+{id:'fac',r:1,c:2,t:'Dim_Facility',s:'Where',a:['<code>facility_key</code>, site, country','Metering type: IoT-metered or legacy'],w:'Shows which facilities are measured and which were estimated, so data quality is visible site by site.'},
+{id:'act',r:1,c:3,t:'Dim_Activity',s:'What',a:['<code>activity_key</code>: electricity, water, purchased fabric','GHG scope (1, 2 or 3) and unit'],w:'One agreed definition per activity stops two reports from counting the same thing differently.'},
+{id:'fact',r:2,c:2,f:1,t:'Fact_ESG_Measurement',s:'One row per reading',a:['Keys to every dimension','<code>quantity</code>, <code>unit</code>, <code>co2e_tonnes</code>','<code>source_document_id</code>: bill, meter log or supplier file'],w:'One row per measurement makes the full population available for CAATs testing, and the source link gives the audit trail.'},
+{id:'sup',r:3,c:1,t:'Dim_Supplier',s:'Who',a:['<code>supplier_key</code>, name, tier, material','Assurance status and assurer'],w:'Separates assured supplier data from self-reported data, so the reliance on each figure is clear.'},
+{id:'ef',r:3,c:2,t:'Dim_Emission_Factor',s:'How converted',a:['<code>factor_key</code>, value, source, version, valid dates'],w:'Versioned factors mean past disclosures can be recalculated and explained when factors change.'},
+{id:'dq',r:3,c:3,t:'Dim_Data_Quality',s:'How reliable',a:['<code>dq_key</code>: measured, estimated, supplier-reported, assured'],w:'Lets the company report what share of its footprint is measured or assured, and track it each year.'}];
+$('#sch').innerHTML=T.map(t=>`<button type="button" style="grid-row:${t.r};grid-column:${t.c}" class="${t.f?'fact':''}" data-id="${t.id}" aria-pressed="false">${t.t}<small>${t.s}</small></button>`).join('');
+const pickT=id=>{const t=T.find(x=>x.id==id);$('#sch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==id));$('#sinfo').innerHTML=`<h3>${t.t}</h3><ul class="attr">${t.a.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Why it matters:</b> ${t.w}</p><p class="note">Example design for teaching; the case does not publish the company's actual tables.</p>`};
+$('#sch').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickT(b.dataset.id)});pickT('fact');
+
+// scope 3
+const em=Array.from({length:40},(_,i)=>Math.round(1000/Math.pow(i+1,0.95))),tot=em.reduce((a,b)=>a+b,0);
+$('#sup').innerHTML=em.map(e=>`<i style="height:${e/em[0]*100}%"></i>`).join('');const bars=[...$('#sup').children];
+const sim=()=>{const n=+$('#rng').value;$('#nv').textContent=n;bars.forEach((b,i)=>b.classList.toggle('a',i<n));$('#cov').textContent=Math.round(em.slice(0,n).reduce((a,b)=>a+b,0)/tot*100)+'%';
+$('#cmt').textContent=n==0?'No supplier data is assured. The disclosure relies entirely on self-reported figures.':n<=5?'A few suppliers already cover a large share. Low cost, but much of the footprint is still unverified.':n<=12?'A balanced choice: most of the footprint is assured, while smaller suppliers only submit the template.':n<40?'Each extra supplier adds little coverage but real cost, often for small firms. Is it worth it?':'Every supplier assured: highest reliability, but costly and possibly unrealistic for small suppliers.'};
+$('#rng').addEventListener('input',sim);sim();
+
+// quiz
+const Q=[
+{q:'Several older facilities report estimated water usage. What is the best fix?',o:['Ask managers to sign off their estimates each month','Install IoT-based monitoring at facilities lacking automated metering','Remove water from the disclosure','Use last year\'s figure plus inflation'],c:1,f:'IoT monitoring (Section 14.1) replaces estimates with measured, timestamped data. Sign-offs add accountability but do not turn an estimate into evidence.'},
+{q:'Why require independently assured data only from the largest suppliers?',o:['Small suppliers have no emissions','Assurance is cheap, so it does not matter','The largest suppliers carry most of the footprint, so assurance there gives the most reliability for the cost','Auditors refuse to look at small suppliers'],c:2,f:'Like SOC reports (Section 7.5), third-party assurance is costly. Targeting the largest suppliers covers most of the Scope 3 footprint at reasonable cost. Try the slider above.'},
+{q:'What is the main reason to model ESG data as a star schema?',o:['It looks good in dashboards','Disclosures can be consistently defined, reconciled and tested by an auditor','It removes the need for controls','The buyer requires that specific format'],c:1,f:'Star-schema discipline (Section 9.2) gives each metric one definition, links every number to its dimensions and source, and keeps the full population ready for testing.'},
+{q:'A future auditor wants to test the ESG figures. Which approach does the warehouse make possible?',o:['Testing a sample of 25 spreadsheet cells','Interviewing the sustainability manager only','CAATs-based tests across the full population of measurements','Relying on the buyer\'s own review'],c:2,f:'Because every reading is one row with a source link, CAATs (Chapter 7) can test 100% of records, for example matching every electricity row to a bill or flagging every reading outside normal ranges.'},
+{q:'The finance director called it "a data governance and internal control project, wearing an ESG label". What does this imply?',o:['ESG is unimportant','The IT department should own all ESG data','The same controls used for financial reporting should apply to ESG data','Only sustainability experts can run ESG reporting'],c:2,f:'The core lesson: reliable ESG reporting needs the same data governance and internal control discipline as financial reporting. The label is new; the discipline is not.'}];
+let qd={},qr=0;
+const drawQ=()=>{qd={};qr=0;$('#score').textContent='';$('#qs').innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><h3>${i+1}. ${x.q}</h3><div class="qo">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}</div><div class="fbk" aria-live="polite"></div></div>`).join('')};
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('.qo button');if(!b)return;const bx=b.closest('.q'),i=+bx.dataset.i,j=+b.dataset.j,x=Q[i];if(qd[i])return;qd[i]=1;const ok=j==x.c;if(ok)qr++;
+bx.querySelectorAll('.qo button').forEach((y,k)=>{if(k==x.c)y.classList.add('ok');else if(k==j)y.classList.add('no')});
+const f=bx.querySelector('.fbk');f.innerHTML=`<b>${ok?'Correct.':'Not quite.'}</b> ${x.f}`;f.classList.add('show');$('#score').textContent=`${qr} of ${Object.keys(qd).length} correct`});
+$('#qreset').onclick=drawQ;drawQ();
+}
+</script>
+<script>
+{
+const b=document.getElementById('menu'),l=document.getElementById('links');b.onclick=()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+}
+</script>
+<a href="#" id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<style>#toTop{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 8px 20px #1d3b6140;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}#toTop.show{opacity:1;visibility:visible;transform:none}#toTop:hover{background:#ffc43f}#toTop svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}@media print{#toTop{display:none}}</style>
+<script>{const t=document.getElementById('toTop');const f=()=>t.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}</script>
+</body>
+</html>
+
