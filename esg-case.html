@@ -293,7 +293,7 @@ html.present #present{position:fixed;top:12px;right:12px;z-index:60}
 <p class="lead">Four decision rounds. Each option costs credits and raises data quality and audit readiness. Points = data quality + audit readiness + half of the credits you did not spend. The best possible result is a grade of 100; your grade is your points divided by the maximum, times 100. It appears as soon as you choose.</p>
 <div class="seg" role="group" aria-label="Choose mode"><button type="button" id="mStu" aria-pressed="true">Student mode: each student on their own device</button><button type="button" id="mCls" aria-pressed="false">Classroom mode: lecturer's screen</button></div>
 
-<div class="credits"><b>What are credits?</b> Credits stand for the project's limited money, time and staff. Every option costs credits and you start with 120, so you cannot buy the most expensive option in every round. The most expensive option is not always the best: credits you do not spend also count (every 2 credits left = 1 point). Spend where the risk is biggest, and do not overspend where a smaller fix is enough.</div>
+<div class="credits"><b>What are credits?</b> Credits stand for the project's limited money, time and staff. Every option costs credits and you start with 120, so you cannot buy the most expensive option in every round. The most expensive option is not always the best: credits you do not spend also count (every 2 credits left = 1 point). Spend where the risk is biggest, and do not overspend where a smaller fix is enough. Scores reward good judgement, not spending: sometimes the cheapest option is the best one.</div>
 <div id="stuMode">
 <p class="note" style="margin:0 0 14px">You can do this simulation only once. Each answer is final as soon as you choose it.</p>
 <form class="sform" id="sform">
@@ -455,10 +455,10 @@ $('#roles').innerHTML=ROLES.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).
 const BUDGET=120;let MAXP=200;const gr=x=>Math.round(x/MAXP*100);
 const L='ABC';
 const R=[
-{t:'Electricity',q:'Electricity use comes from monthly utility bills typed by hand into a spreadsheet. What do you do?',p:'Discuss: which errors can manual entry create, and what is the cheapest control that would catch them?',o:[
-['Keep the spreadsheet, add a second-person monthly review',5,8,8,'Catches some typing errors, but the number is still a manual copy with a weak audit trail.'],
-['Automate meter readings and reconcile them to the bills each month',20,22,22,'Right-sized: data arrives automatically with a timestamp, and reconciliation to bills is a control an auditor can re-perform.'],
-['Replace the whole ERP with a new energy-management system',50,25,24,'Slightly better data, but far more than the problem needs. Those credits were needed for the bigger gaps.']],best:1},
+{t:'Electricity',q:'Electricity use comes from monthly utility bills typed by hand into a spreadsheet. What do you do?',p:'Discuss: is the problem the data itself, or the missing control around it?',o:[
+['Keep the bills as source documents: scan each bill, link it to its spreadsheet row, and reconcile totals monthly with a second-person check',5,20,22,'Best and cheapest: the bills are already real, measured data. What was missing was a control and an audit trail, not new technology.'],
+['Install smart meters on every electricity line and automate all readings',35,22,22,'Good data, but the bills were already measured. Most of these credits buy little that a simple control could not.'],
+['Replace the whole ERP with a new energy-management system',50,25,24,'Slightly better data, but far more than the problem needs. Those credits were needed for the bigger gaps.']],best:0},
 {t:'Water',q:'Several older facilities estimate their water use instead of metering it. What do you do?',p:'Discuss: where exactly is the gap, and does every site need new equipment?',o:[
 ['Replace the meters at every facility, including sites already metered',55,27,22,'Spends heavily on sites that were already fine. Little extra quality for a lot of credits.'],
 ['Keep the estimates, but managers sign them off',4,3,2,'Adds accountability, but a signature does not turn an estimate into a measurement.'],

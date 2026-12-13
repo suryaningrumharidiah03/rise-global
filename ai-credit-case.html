@@ -292,7 +292,7 @@ html.present #present{position:fixed;top:12px;right:12px;z-index:60}
 <h2>You are the finance and risk team. You have 120 credits.</h2>
 <p class="lead">Four decision rounds. Each option costs credits (time and resources) and raises fairness and ethics &amp; control. Points = fairness + ethics &amp; control + half of the credits you did not spend. The best possible result is a grade of 100; your grade is your points divided by the maximum, times 100. It appears as soon as you choose.</p>
 <div class="seg" role="group" aria-label="Choose mode"><button type="button" id="mStu" aria-pressed="true">Student mode: each student on their own device</button><button type="button" id="mCls" aria-pressed="false">Classroom mode: lecturer's screen</button></div>
-<div class="credits"><b>What are credits?</b> Credits stand for the project's limited money, time and staff. Every option costs credits and you start with 120, so you cannot buy the most expensive option in every round. The most expensive option is not always the best: credits you do not spend also count (every 2 credits left = 1 point). Spend where the risk is biggest, and do not overspend where a smaller fix is enough.</div>
+<div class="credits"><b>What are credits?</b> Credits stand for the project's limited money, time and staff. Every option costs credits and you start with 120, so you cannot buy the most expensive option in every round. The most expensive option is not always the best: credits you do not spend also count (every 2 credits left = 1 point). Spend where the risk is biggest, and do not overspend where a smaller fix is enough. Scores reward good judgement, not spending: sometimes the cheapest option is the best one.</div>
 <div id="stuMode">
 <p class="note" style="margin:0 0 14px">You can do this simulation only once. Each answer is final as soon as you choose it.</p>
 <form class="sform" id="sform">
@@ -458,11 +458,11 @@ const BUDGET=120;let MAXP=200;const gr=x=>Math.round(x/MAXP*100);
 const L='ABC';
 const R=[
 {t:'Spotting the pattern',q:'A routine review shows applicants from certain postal codes get systematically lower credit scores. The model is accurate overall. What do you do first?',p:'Discuss: does high accuracy make a pattern like this acceptable?',o:[
-['Pass it to the data-science team; it is not a finance matter',5,6,2,'The case argues the opposite: bias risk is part of the finance function\'s own responsibility.'],
-['Run a formal bias test across postal codes and document the results',15,18,22,'Due care: test proactively and keep the evidence. This is how a finance team confirms the pattern.'],
+['Hire an outside consultancy to write a fairness report',35,12,8,'Expensive and slow, and it hands away a question the finance team must own. Due care cannot be outsourced.'],
+['Run your own bias test across postal codes and document the results',5,18,22,'Best and cheapest: the team already has the data. Due care means testing proactively and keeping the evidence.'],
 ['Suspend all lending until a full investigation is finished',60,20,22,'Very cautious, but it stops the whole business when a focused test would answer the question. Those credits are needed later.']],best:1},
 {t:'Finding the cause',q:'Ethnicity and religion fields were already removed from the inputs. How can the model still be biased?',p:'Discuss: can a model discriminate without ever seeing a sensitive field?',o:[
-['Run a proxy analysis: which variables correlate with the excluded characteristics?',20,22,20,'This is what revealed postal code, and several other variables, as statistical proxies.'],
+['Run an in-house proxy analysis: which variables correlate with the excluded characteristics?',10,22,20,'This is what revealed postal code, and several other variables, as statistical proxies.'],
 ['Conclude bias is impossible because the sensitive fields were removed',0,0,0,'Removing a field does not remove its signal. This is exactly the algorithmic bias trap of Section 11.3.'],
 ['Commission a full external model audit before doing anything',45,24,22,'Thorough but slow and costly; the team could identify the proxy itself first.']],best:0},
 {t:'The trade-off',q:'Removing postal code would modestly reduce the model\'s accuracy in predicting defaults. What do you decide?',p:'Discuss: which ethics principles are at stake, and what is a small loss in accuracy worth?',o:[
