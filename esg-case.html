@@ -275,12 +275,13 @@ html.present #present{position:fixed;top:12px;right:12px;z-index:60}
 <div class="wrap">
 <p class="kick">Classroom simulation</p>
 <h2>You are the project team. You have 120 credits.</h2>
-<p class="lead">Split the class into 5 teams. Each round, teams discuss the problem, choose one option and tell the facilitator. The facilitator enters every team's choice, and the scores appear straight away. Higher data quality and audit readiness score points, and every 2 unspent credits add 1 point.</p>
+<p class="lead">Choose your class below: Class A plays with 4 teams (or students), Class B with 5. Each round, teams discuss the problem, choose one option and tell the facilitator. The facilitator enters every team's choice, and the scores appear straight away. Higher data quality and audit readiness score points, and every 2 unspent credits add 1 point.</p>
 
 <div class="roles" id="roles"></div>
+<p class="note" style="margin:-14px 0 22px">Roles for a group of 5. In a group of 4, the Finance Director also takes the Internal Auditor role. If each student plays alone as one team, they think through all five roles.</p>
 
 <div class="setup">
-<b>5 teams</b>
+<div class="seg cls" role="group" aria-label="Choose class" style="margin:0"><button type="button" data-n="4">Class A · 4</button><button type="button" data-n="5">Class B · 5</button></div>
 <div class="tnames" id="tnames"></div>
 <button class="btn ghost sm" id="restart" type="button">Restart simulation</button>
 </div>
@@ -437,11 +438,11 @@ const R=[
 ['A BI dashboard connected to the existing spreadsheets',10,6,4,'Looks impressive, but a dashboard on top of weak data is still weak data.']],best:1}];
 const L='ABC';
 const def=()=>({n:5,names:['Team 1','Team 2','Team 3','Team 4','Team 5','Team 6'],round:0,revealed:false,picks:[[],[],[],[]]});
-let S=store.sim&&store.sim.picks?store.sim:def();S.n=5;
+let S=store.sim&&store.sim.picks?store.sim:def();if(S.n!=4&&S.n!=5)S.n=5;
 const put=()=>{store.sim=S;save()};
 const stats=(t,upto)=>{let c=0,dq=0,ar=0;for(let r=0;r<upto;r++){const k=S.picks[r][t];if(k==null)continue;const o=R[r].o[k];c+=o[1];dq+=o[2];ar+=o[3]}return{c,dq,ar,left:BUDGET-c,score:dq+ar+Math.floor((BUDGET-c)/2)}};
 const doneUpto=()=>S.round+1;
-const drawNames=()=>{$('#tnames').innerHTML=S.names.slice(0,S.n).map((n,i)=>`<input aria-label="Name of team ${i+1}" data-i="${i}" value="${esc(n)}">`).join('')};
+const drawNames=()=>{document.querySelectorAll('.cls button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n==S.n));$('#tnames').innerHTML=S.names.slice(0,S.n).map((n,i)=>`<input aria-label="Name of team ${i+1}" data-i="${i}" value="${esc(n)}">`).join('')};
 const drawBoard=()=>{const u=Math.min(doneUpto(),4);const rows=[...Array(S.n).keys()].map(t=>({t,...stats(t,u)}));const top=Math.max(...rows.map(r=>r.score));
 $('#board').innerHTML=rows.sort((a,b)=>b.score-a.score).map(r=>`<div class="tm ${r.score==top&&u>0?'lead1':''}"><div><b>${esc(S.names[r.t])}</b><span>${r.score} pts</span></div><i><u style="width:${Math.min(100,r.score/2)}%"></u></i><small>Quality ${r.dq} · Audit readiness ${r.ar} · Credits left ${r.left}</small></div>`).join('')};
 const drawRound=()=>{
@@ -460,6 +461,7 @@ else if(b.id=='back'){S.round=Math.max(0,S.round-1);S.revealed=false;for(let r=S
 else if(b.id=='again'){S={...def(),n:S.n,names:S.names}}
 drawRound();drawBoard();put();$('#round').scrollIntoView({block:'nearest'})});
 $('#tnames').addEventListener('input',e=>{const i=+e.target.dataset.i;S.names[i]=e.target.value.slice(0,24)||`Team ${i+1}`;drawRound();drawBoard();put()});
+document.querySelectorAll('.cls button').forEach(b=>b.onclick=()=>{S={...def(),n:+b.dataset.n,names:S.names};all()});
 $('#restart').onclick=()=>{S={...def(),n:S.n,names:S.names};all()};
 all();
 
