@@ -271,7 +271,7 @@ html.present #present{position:fixed;top:12px;right:12px;z-index:60}
 <section class="chero">
 <div class="wrap g">
 <div>
-<p class="kick"><a href="simulations.html" style="text-decoration:none">Decision Simulations</a> · Case 1</p>
+<p class="kick"><a href="simulations.html" style="text-decoration:none">Decision Simulations</a> · Case 2</p>
 <h1>Building ESG data infrastructure at PT Tekstil Hijau Lestari</h1>
 <p class="lead">A textile manufacturer faces new mandatory ESG disclosure requirements from a major international buyer. When the project starts, its emissions and energy data turn out to be fragmented. Your team must decide how to fix it.</p>
 <ol class="steps"><li><a href="#case">Read the case</a></li><li><a href="#sim">Play 4 decision rounds</a></li><li><a href="#solution">Reveal what the company did</a></li><li><a href="#quiz">Quiz and discuss</a></li></ol>
@@ -503,7 +503,7 @@ $('#mStu').onclick=()=>setMode('stu');$('#mCls').onclick=()=>setMode('cls');setM
 
 // student mode
 const MAIL='https://formsubmit.co/ajax/diah.suryaningrum.ak@upnjatim.ac.id';
-if(location.hash=='#reset-esg'){delete store.stu;delete store.att;save();history.replaceState(null,'',location.pathname)}
+if(location.hash=='#reset'||location.hash=='#reset-esg'){delete store.stu;delete store.att;save();history.replaceState(null,'',location.pathname)}
 let U=store.stu||null;
 const putU=()=>{store.stu=U;save()};
 const ust=upto=>{let c=0,dq=0,ar=0;for(let r=0;r<upto;r++){const k=U.picks[r];if(k==null)continue;const o=R[r].o[k];c+=o[1];dq+=o[2];ar+=o[3]}return{c,dq,ar,left:BUDGET-c,score:dq+ar+Math.floor((BUDGET-c)/2)}};
