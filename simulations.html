@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decision Simulations | RISE GLOBAL</title>
+<meta name="claude:search" content="The Decision Simulations hub on the RISE GLOBAL website: a list of interactive business and accounting case studies where students make decisions in rounds and get instant scores. Each card opens one simulation, starting with an ESG data infrastructure case. Clean white layout with navy and teal.">
+<meta name="description" content="Interactive decision-making simulations from RISE GLOBAL for classrooms: real-world cases, decision rounds, instant scores and discussion questions.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1d3b61;--navy2:#132a47;--green:#09a896;--green2:#078a7b;--gold:#f5b324;--ink:#1b2733;--mute:#55636f;--line:#e3e8ea;--soft:#f4f7f6;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;margin:0;letter-spacing:-.01em;line-height:1.12}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,7vw,104px)}
+.kick{font:700 13px/1.2 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--green2);margin:0 0 12px}
+h2{font-size:clamp(30px,3.6vw,46px);color:var(--navy)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;white-space:nowrap;border:2px solid transparent;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:#1b1400}
+.gold:hover{background:#ffc43f}
+.line{border-color:currentColor}
+.link{font:700 15px Montserrat,sans-serif;color:var(--green2);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.link:hover{text-decoration:underline}
+/* utility + header */
+.util{background:var(--navy2);color:#d6e2ee;font-size:13px}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:8px}
+.util a{text-decoration:none;margin-left:20px}
+.util a:hover{color:#fff}
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:84px}
+.brand{margin-right:auto;display:block}
+.brand img{height:58px;width:auto}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font:600 15px Montserrat,sans-serif;color:var(--navy);padding:8px 0;border-bottom:3px solid transparent}
+.links a:hover{border-color:var(--gold)}
+#menu{display:none;background:none;border:1.5px solid var(--navy);color:var(--navy);border-radius:999px;height:42px;padding:0 16px;font:700 14px Montserrat}
+@media(max-width:1040px){.links{display:none;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;background:#fff;padding:8px max(5vw,16px) 20px;box-shadow:0 12px 20px #0002}.links.open{display:flex}.links a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}#menu{display:block}.nav>.btn{display:none}}
+@media(max-width:600px){.util{display:none}.nav{height:70px}.brand img{height:46px}.links{top:70px}}
+/* dropdown */
+.links{align-items:center}
+.dd{position:relative}
+.dd>button{background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;font:600 15px Montserrat,sans-serif;color:var(--navy);padding:8px 0;display:flex;align-items:center;gap:6px}
+.dd>button::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.dd>button:hover,.dd.on>button{border-color:var(--gold)}
+.sub{list-style:none;margin:0;padding:8px;position:absolute;top:100%;left:-12px;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px #1d3b611f;display:none;z-index:40}
+.dd:hover .sub,.dd:focus-within .sub,.dd.open .sub{display:block}
+.links .sub a{display:block;padding:10px 12px;border:0;border-radius:8px;font-size:14.5px}
+.links .sub a:hover{background:var(--soft)}
+.sub small{display:block;font:400 12.5px Inter,sans-serif;color:var(--mute);margin-top:2px}
+@media(max-width:1040px){.dd>button{display:block;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}.dd>button::after{display:none}.sub{display:block;position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}.links .sub a{padding:12px 0;border-bottom:1px solid var(--line);border-radius:0}}
+
+/* footer */
+footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-block:64px 40px}
+.fgrid img{height:64px;width:auto;margin-bottom:16px}
+.fgrid h4{font:700 14px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:6px 0 14px}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fgrid a{text-decoration:none}
+.fgrid a:hover{color:#fff;text-decoration:underline}
+.soc{display:flex;gap:10px;margin-top:18px}
+.soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font:700 12px Inter}
+.fb{border-top:1px solid #ffffff1f;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:20px;font-size:13px}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.shero{background:var(--soft);border-bottom:1px solid var(--line)}
+.shero .wrap{padding-block:clamp(40px,6vw,80px)}
+.shero h1{font-size:clamp(34px,4.6vw,56px);color:var(--navy);max-width:18ch}
+.shero .lead{margin-top:18px}
+.how{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;margin:26px 0 0;padding:0;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:10px;align-items:center;font:600 15px Montserrat,sans-serif;color:var(--navy)}
+.how li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.sc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+a.sc:hover{border-color:var(--green);transform:translateY(-3px)}
+.sc h3{font-size:21px;color:var(--navy);margin:6px 0 10px}
+.sc p{margin:0 0 14px;font-size:15.5px;color:var(--mute)}
+.sc .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.sc .tags li{font:600 12.5px Inter;background:var(--soft);color:var(--navy);border-radius:99px;padding:4px 10px}
+.sc .go{margin-top:auto;font:700 15px Montserrat;color:var(--green2)}
+.sc.soon{background:var(--soft);border-style:dashed}
+.sc.soon h3{color:var(--mute)}
+.lab{font:700 13px Montserrat;color:var(--green2)}
+.sc.soon .lab{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><span>A Global Youth Movement</span><span><a href="index.html#about">About</a><a href="conference.html">Conference</a><a href="index.html#publications">Publications</a><a href="https://dhsjournal.id/index.php/RiseGlobal/en/index" target="_blank" rel="noopener">Proceedings</a><a href="index.html#sdgs">Global Network</a><a href="index.html#join">Contact</a></span></div></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="RISE GLOBAL home"><img src="img/logo.svg" alt="RISE GLOBAL"></a>
+    <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="links" id="links">
+      <li><a href="index.html#values">Core Values</a></li>
+      <li><a href="index.html#programs">Our Programs</a></li>
+      <li><a href="index.html#activities">Activities</a></li>
+      <li><a href="index.html#publications">Publications</a></li>
+    </ul>
+    <a class="btn gold" href="join.html">Join Us</a>
+  </div>
+</header>
+
+<main>
+<section class="shero"><div class="wrap">
+<p class="kick">Social Impact &amp; Service · Learning</p>
+<h1>Decision Simulations</h1>
+<p class="lead">Real-world cases where students step into the decision. Each simulation has decision rounds with a budget, instant scores, a reveal of what the real organisation did, a short quiz and discussion questions. Students can play on their own device and send their grade to the lecturer, or the class can play together on one screen.</p>
+<ol class="how"><li>Pick a case</li><li>Make the decisions</li><li>See your score and the real outcome</li></ol>
+</div></section>
+<section class="band"><div class="wrap">
+<div class="cards">
+<a class="sc" href="esg-case.html"><span class="lab">Case 1 · Available now</span><h3>Building ESG data infrastructure at PT Tekstil Hijau Lestari</h3><p>A textile manufacturer must meet new ESG disclosure requirements, but its energy, water and supplier emissions data is fragmented. Decide how to fix it with 120 credits.</p><ul class="tags"><li>Accounting information systems</li><li>ESG reporting</li><li>Internal control</li><li>4 rounds</li></ul><span class="go">Open the simulation →</span></a>
+<div class="sc soon"><span class="lab">Next case · Coming soon</span><h3>More simulations are on the way</h3><p>New decision cases will be added here. Have a case idea for your class or community?</p><a class="go" href="join.html" style="text-decoration:none">Contribute a case →</a></div>
+</div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <img src="img/logo-white.svg" alt="RISE GLOBAL">
+      <p>Building Character. Empowering Youth. Serving Humanity.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="index.html#about">About</a></li><li><a href="index.html#programs">Our Programs</a></li><li><a href="index.html#activities">Activities</a></li><li><a href="conference.html">Conference</a></li></ul></div>
+    <div><h4>Learn</h4><ul><li><a href="index.html#publications">Publications</a></li><li><a href="https://dhsjournal.id/index.php/index/en" target="_blank" rel="noopener">DHS Journal</a></li><li><a href="umkm.html">UMKM Business Check</a></li><li><a href="simulations.html">Decision Simulations</a></li></ul></div>
+    <div><h4>Get Involved</h4><ul><li><a href="join.html">Join Us</a></li><li><a href="index.html#programs">Programs</a></li></ul></div>
+  </div>
+  <div class="wrap fb"><span>Institutional support: PT Global Digital Sains Tekno</span><span>© 2026 RISE GLOBAL. All rights reserved.</span></div>
+</footer>
+
+<script>
+{
+const b=document.getElementById('menu'),l=document.getElementById('links');b.onclick=()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+}
+</script>
+<a href="#" id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<style>#toTop{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 8px 20px #1d3b6140;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}#toTop.show{opacity:1;visibility:visible;transform:none}#toTop:hover{background:#ffc43f}#toTop svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}@media print{#toTop{display:none}}</style>
+<script>{const t=document.getElementById('toTop');const f=()=>t.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}</script>
+</body>
+</html>
+
