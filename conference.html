@@ -87,6 +87,11 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 .chero h1 span{color:var(--green2)}
 .chero .tag{font:600 clamp(17px,1.6vw,21px)/1.4 Montserrat,sans-serif;color:var(--ink);margin:18px 0 8px}
 .chero .lead{margin:0 0 28px}
+.chero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,4vw,56px);align-items:start}
+.flyer{margin:0;text-align:center}
+.flyer img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 34px #0f22401f}
+.flyer figcaption{margin-top:12px;font-size:15px}
+@media(max-width:960px){.chero-grid{grid-template-columns:1fr}.flyer{max-width:420px;margin:0 auto}}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn.line{color:var(--navy)}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px)}
@@ -154,13 +159,19 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 
 <main>
 <section class="chero">
-  <div class="wrap">
+  <div class="wrap chero-grid">
+  <div>
     <p class="kick">RISE GLOBAL Youth Conference Series 2027 · Call for Papers</p>
     <h1>Rising Together: <span>Youth, Innovation and Sustainable Impact</span> for a Shared Future</h1>
     <p class="tag">Conference 1: Youth Leadership for Sustainable Development</p>
     <p class="lead">Our first conference explores how young people lead change, build character and take part in achieving the Sustainable Development Goals. It takes place on Thursday, 25 February 2027, fully online, and is free for both participants and presenters.</p>
-    <div class="cta"><a class="btn gold" href="#register">Conference 1 dates →</a><a class="btn line" href="#tracks">See all 6 conferences</a></div>
-    <div class="facts">
+    <div class="cta"><a class="btn gold" href="#register">Conference 1 dates →</a><a class="btn line" href="img/flyer-conference-1.png" download>Download flyer</a><a class="btn line" href="#tracks">See all 6 conferences</a></div>
+  </div>
+  <figure class="flyer">
+    <a href="img/flyer-conference-1.png" target="_blank" rel="noopener"><img src="img/flyer-conference-1.png" width="1080" height="1560" alt="Flyer for Conference 1: Youth Leadership for Sustainable Development, 25 February 2027, online, free"></a>
+    <figcaption><a class="link" href="img/flyer-conference-1.png" download>Download flyer (PNG) →</a></figcaption>
+  </figure>
+    <div class="facts" style="grid-column:1/-1;margin-top:0">
       <div class="fact"><small>Series</small><b>6 conferences in 2027</b></div>
       <div class="fact"><small>Next conference</small><b>25 February 2027</b></div>
       <div class="fact"><small>Format</small><b>Fully online</b></div>
