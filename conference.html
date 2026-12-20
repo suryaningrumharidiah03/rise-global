@@ -278,19 +278,19 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
     <div class="side">
       <p class="kick">Register now</p>
       <h2>Registration form.</h2>
-      <p>Free for participants and presenters. Choose <b>Participant</b> to attend, or <b>Presenter</b> to present a paper. Presenters register and upload their paper in our Proceeding system (OJS).</p>
-      <p>After registering you will receive a confirmation email. The Zoom link will be sent before the conference day.</p>
+      <p>Free for participants and presenters. Everyone fills in this form: choose <b>Participant</b> to attend, or <b>Presenter</b> to present a paper. Presenters also register in our Proceeding system (OJS) to submit their paper.</p>
+      <p>After registering you will receive a confirmation email. You will be added to the conference WhatsApp group, and the Zoom link will be shared before the conference day.</p>
     </div>
     <form id="regForm" action="https://formsubmit.co/diah.suryaningrum.ak@upnjatim.ac.id" method="POST" >
-      <input type="hidden" name="_subject" value="RISE GLOBAL Conference registration: Participant">
+      <input type="hidden" name="_subject" id="regSubject" value="RISE GLOBAL Conference registration: Participant">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://riseglobal.id/conference.html?registered=1#registration">
-      <input type="hidden" name="_autoresponse" value="Thank you for registering for the RISE GLOBAL Youth Conference 2027 (fully online, free). We have received your registration. The Zoom link and further information will be sent to this email before the conference day. RISE GLOBAL">
+      <input type="hidden" name="_next" id="regNext" value="https://riseglobal.id/conference.html?registered=1#registration">
+      <input type="hidden" name="_autoresponse" id="regAuto" value="Thank you for registering for the RISE GLOBAL Youth Conference 2027 (fully online, free). We have received your registration. The Zoom link and further information will be sent to this email before the conference day. RISE GLOBAL">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <fieldset class="roles full"><legend>Register as</legend>
         <label><input type="radio" name="Register as" value="Participant" checked><span>Participant<small>Attend and listen</small></span></label>
-        <label><input type="radio" name="Register as" value="Presenter"><span>Presenter<small>Present a paper (register in OJS)</small></span></label>
+        <label><input type="radio" name="Register as" value="Presenter"><span>Presenter<small>Present a paper (also register in OJS)</small></span></label>
       </fieldset>
       <div class="part" id="part">
       <label class="full">Conference<select name="Conference" required><option selected>Conference 1: Youth Leadership for Sustainable Development</option></select></label>
@@ -299,12 +299,12 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
       <label>Institution / organisation<input name="Institution" required autocomplete="organization"></label>
       <label>Country<input name="Country" required autocomplete="country-name"></label>
       <label>Status<select name="Status" required><option value="" disabled selected>Choose…</option><option>Student</option><option>Lecturer / researcher</option><option>Practitioner / professional</option><option>Other</option></select></label>
-      <label><span>WhatsApp <span class="opt">(optional)</span></span><input type="tel" name="WhatsApp" autocomplete="tel"></label>
-      <button class="btn gold full" type="submit">Submit registration →</button>
-      </div>
+      <label><span>WhatsApp number <span class="opt">(for the conference WhatsApp group)</span></span><input type="tel" name="WhatsApp" required autocomplete="tel" placeholder="e.g. +62 812 3456 7890" pattern="\+?[0-9 ]{8,20}" title="Please enter a valid WhatsApp number, e.g. +62 812 3456 7890"></label>
       <div class="pres" id="pres">
-        <p class="note full"><b>Presenters register and submit their paper directly in the Proceeding system (OJS).</b> Create an account there, then submit your abstract or full paper. Abstract deadline 10 February 2027, full paper deadline 15 February 2027.</p>
-        <a class="btn gold" href="https://dhsjournal.id/index.php/RiseGlobal/en/user/register" target="_blank" rel="noopener">Register as presenter (OJS) →</a>
+        <p class="note full"><b>Presenters: one more step.</b> Besides this form, please also register in our Proceeding system (OJS) and submit your abstract or full paper there. Abstract deadline 10 February 2027, full paper deadline 15 February 2027.</p>
+        <a class="btn line" href="https://dhsjournal.id/index.php/RiseGlobal/en/user/register" target="_blank" rel="noopener">Open OJS registration →</a>
+      </div>
+      <button class="btn gold full" type="submit">Submit registration →</button>
       </div>
     </form>
   </div></div>
@@ -328,10 +328,16 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 btn.onclick=()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)};}
 </script>
 <script>
-{const f=document.getElementById('regForm'),pres=document.getElementById('pres'),part=document.getElementById('part');
-const sync=()=>{const p=f.querySelector('input[name="Register as"]:checked').value==='Presenter';pres.classList.toggle('on',p);part.classList.toggle('off',p);part.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=p)};
+{const f=document.getElementById('regForm'),pres=document.getElementById('pres');
+const OJS="https://dhsjournal.id/index.php/RiseGlobal/en/user/register";
+const base='Thank you for registering for the RISE GLOBAL Youth Conference 2027 (fully online, free). We have received your registration. You will be added to the conference WhatsApp group, and the Zoom link will be shared before the conference day.';
+const sync=()=>{const p=f.querySelector('input[name="Register as"]:checked').value==='Presenter';pres.classList.toggle('on',p);
+document.getElementById('regSubject').value='RISE GLOBAL Conference registration: '+(p?'Presenter':'Participant');
+document.getElementById('regNext').value='https://riseglobal.id/conference.html?registered='+(p?'presenter':'participant')+'#registration';
+document.getElementById('regAuto').value=base+(p?' As a presenter, please also register and submit your paper in our Proceeding system (OJS): '+OJS:'')+' RISE GLOBAL'};
 f.querySelectorAll('input[name="Register as"]').forEach(r=>r.addEventListener('change',sync));sync();
-if(new URLSearchParams(location.search).has('registered')){f.innerHTML='<div class="ok"><b>Thank you, your registration has been received.</b><br>A confirmation email is on its way. The Zoom link will be sent before the conference day.</div>'}}
+const r=new URLSearchParams(location.search).get('registered');
+if(r){f.innerHTML='<div class="ok"><b>Thank you, your registration has been received.</b><br>A confirmation email is on its way. You will be added to the conference WhatsApp group, and the Zoom link will be shared before the conference day.'+(r==='presenter'?'<p style="margin:14px 0 0"><b>Next step for presenters:</b> register in our Proceeding system (OJS) and submit your paper there.</p><a class="btn gold" style="margin-top:14px" href="'+OJS+'" target="_blank" rel="noopener">Register in OJS →</a>':'')+'</div>'}}
 </script>
 <a href="#" id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <style>#toTop{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 8px 20px #1d3b6140;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}#toTop.show{opacity:1;visibility:visible;transform:none}#toTop:hover{background:#ffc43f}#toTop svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}@media print{#toTop{display:none}}</style>
