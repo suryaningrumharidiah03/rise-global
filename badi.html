@@ -325,6 +325,7 @@ textarea{height:auto;padding:10px 12px;resize:vertical;display:block}
     </div>
     <p class="lead" id="resNote" style="margin:0 0 24px"></p>
     <div id="resBody"></div>
+    <p class="note" data-t="fgd"></p>
   </div>
 </section>
 
@@ -365,7 +366,8 @@ h1:['BADI Calculator','Kalkulator BADI'],
 lead:['Measure how much a maritime company discloses about marine sustainability and marine biological assets, using the 12-item Blue Accounting Disclosure Index.','Ukur seberapa lengkap emiten maritim mengungkapkan keberlanjutan kelautan dan aset biologis laut, dengan 12 item Blue Accounting Disclosure Index.'],
 st1:['List the companies','Isi daftar emiten'],st2:['Score 12 items per year','Skor 12 item per tahun'],st3:['Read the results','Baca hasilnya'],
 imp:['Import from Excel','Impor dari Excel'],ex:['Load example','Muat contoh'],clear:['Clear all','Hapus semua'],undo:['Undo','Batalkan'],
-draft:['<b>Draft instrument.</b> The 12 items follow the general principles of GRI 13 and PSAK 69. They still need expert validation before they are used for final scoring.','<b>Instrumen draf.</b> Ke-12 item disusun berdasarkan prinsip umum GRI 13 dan PSAK 69, dan masih perlu divalidasi pakar sebelum dipakai untuk skoring final.'],
+draft:['<b>Awaiting expert validation (FGD).</b> The 12 items are a draft based on the general principles of GRI 13 and PSAK 69. They have not yet been validated in a focus group discussion (FGD) with accounting experts, so treat the scores as provisional.','<b>Menunggu validasi pakar (FGD).</b> Ke-12 item masih berupa draf berdasarkan prinsip umum GRI 13 dan PSAK 69, dan belum divalidasi melalui focus group discussion (FGD) bersama pakar akuntansi. Perlakukan skornya sebagai hasil sementara.'],
+fgd:['Provisional results: the instrument is still awaiting expert validation (FGD).','Hasil sementara: instrumen masih menunggu validasi pakar (FGD).'],
 c1:['1. Companies and years','1. Emiten dan tahun'],c1h:['Use the stock code of each company in your sample.','Isi kode saham setiap emiten sampel.'],
 code:['Stock code','Kode saham'],name:['Company name','Nama emiten'],sub:['Maritime sub-sector','Sub-sektor maritim'],addCo:['Add company','Tambah emiten'],del:['Remove','Hapus'],
 from:['First year','Tahun awal'],to:['Last year','Tahun akhir'],
@@ -653,7 +655,7 @@ function build(){
   years().forEach(y=>rk.push([y,E(`AVERAGEIFS(${R('R')},${R('D')},A${rk.length+1})`,avg(A.filter(o=>o.y===y).map(o=>o.v)))]));
   rk.push([],[{x:'Rata-rata BADI Index per Emiten',s:1}],H(['Kode Emiten','Rata-rata BADI Index']));
   S.cos.forEach(c=>{const k=c.code||label(c);rk.push([k,E(`AVERAGEIFS(${R('R')},${R('B')},A${rk.length+1})`,avg(A.filter(o=>(o.c.code||label(o.c))===k).map(o=>o.v)))])});
-  const code=[[{x:'CODEBOOK — BLUE ACCOUNTING DISCLOSURE INDEX (BADI)',s:1}],['Skor: 0 = tidak diungkapkan, 1 = diungkapkan. Instrumen draf, perlu divalidasi pakar.'],[],H(['Kode','Kategori','Item Pengungkapan','Panduan Skoring','Skor']),
+  const code=[[{x:'CODEBOOK — BLUE ACCOUNTING DISCLOSURE INDEX (BADI)',s:1}],['Skor: 0 = tidak diungkapkan, 1 = diungkapkan. Instrumen draf, menunggu validasi pakar (FGD).'],[],H(['Kode','Kategori','Item Pengungkapan','Panduan Skoring','Skor']),
     ...ITEMS.map((it,i)=>[it[0],TX[i<6?'catAl':'catBl'][1].slice(3),{x:it[2],s:4},{x:it[4],s:4},'0 / 1'])];
   const sh=[['Codebook BADI',sheet(code,[8,38,50,80,8],4)],['Daftar Emiten',sheet(list,[6,14,40,30],4)],['Input Data BADI',sheet(data,[6,14,34,8,...Array(12).fill(5),11,15,50,12],4)],['Rekap & Analisis',sheet(rk,[36,60,22])]];
   const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',O='http://schemas.openxmlformats.org/',ct='application/vnd.openxmlformats-officedocument.spreadsheetml.';
