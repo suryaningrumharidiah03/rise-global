@@ -156,6 +156,7 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
 .part{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}.part.off{display:none}
 .pres{grid-column:1/-1;display:none;gap:16px;background:var(--soft);border-radius:14px;padding:22px}
 .pres.on{display:grid}.pres .btn{justify-self:start;white-space:normal}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px;color:var(--ink)}
 .pres .note{grid-column:1/-1;margin:0;font-size:14.5px;color:var(--mute)}
 .rf button{border:0;cursor:pointer;justify-self:start}
 .rf .ok{grid-column:1/-1;background:#09a89614;border:1.5px solid var(--green);border-radius:14px;padding:18px 20px;color:var(--ink)}
@@ -291,7 +292,7 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <fieldset class="roles full"><legend>Register as</legend>
         <label><input type="radio" name="Register as" value="Participant" checked><span>Participant<small>Attend and listen</small></span></label>
-        <label><input type="radio" name="Register as" value="Presenter"><span>Presenter<small>Present a paper (also register in OJS)</small></span></label>
+        <label><input type="radio" name="Register as" value="Presenter"><span>Presenter<small>Present a paper (submit in 2 places: this form + OJS)</small></span></label>
       </fieldset>
       <div class="part" id="part">
       <label class="full">Conference<select name="Conference" required><option selected>Conference 1: Youth Leadership for Sustainable Development</option></select></label>
@@ -302,7 +303,8 @@ footer{background:var(--navy2);color:#c8d6e4;font-size:15px}
       <label>Status<select name="Status" required><option value="" disabled selected>Choose…</option><option>Student</option><option>Lecturer / researcher</option><option>Practitioner / professional</option><option>Other</option></select></label>
       <label><span>WhatsApp number <span class="opt">(for the conference WhatsApp group)</span></span><input type="tel" name="WhatsApp" required autocomplete="tel" placeholder="e.g. +62 812 3456 7890" pattern="\+?[0-9 ]{8,20}" title="Please enter a valid WhatsApp number, e.g. +62 812 3456 7890"></label>
       <div class="pres" id="pres">
-        <p class="note full"><b>Presenters: one more step.</b> Besides this form, please also register in our Proceeding system (OJS) and submit your abstract or full paper there. Abstract deadline 10 February 2027, full paper deadline 15 February 2027.</p>
+        <p class="note full"><b>Presenters: please submit in TWO places.</b></p>
+        <ol class="steps full"><li><b>Submit this form</b> with the "Submit registration" button below.</li><li><b>Register and submit your paper in our Proceeding system (OJS)</b> with the button below. Abstract deadline 10 February 2027, full paper deadline 15 February 2027.</li></ol>
         <a class="btn line" href="https://dhsjournal.id/index.php/RiseGlobal/en/user/register" target="_blank" rel="noopener">Open OJS registration →</a>
       </div>
       <button class="btn gold full" type="submit">Submit registration →</button>
@@ -338,7 +340,7 @@ document.getElementById('regNext').value='https://riseglobal.id/conference.html?
 document.getElementById('regAuto').value=base+(p?' As a presenter, please also register and submit your paper in our Proceeding system (OJS): '+OJS:'')+' RISE GLOBAL'};
 f.querySelectorAll('input[name="Register as"]').forEach(r=>r.addEventListener('change',sync));sync();
 const r=new URLSearchParams(location.search).get('registered');
-if(r){f.innerHTML='<div class="ok"><b>Thank you, your registration has been received.</b><br>A confirmation email is on its way. You will be added to the conference WhatsApp group, and the Zoom link will be shared before the conference day.'+(r==='presenter'?'<p style="margin:14px 0 0"><b>Next step for presenters:</b> register in our Proceeding system (OJS) and submit your paper there.</p><a class="btn gold" style="margin-top:14px" href="'+OJS+'" target="_blank" rel="noopener">Register in OJS →</a>':'')+'</div>'}}
+if(r){f.innerHTML='<div class="ok"><b>Thank you, your registration has been received.</b><br>A confirmation email is on its way. You will be added to the conference WhatsApp group, and the Zoom link will be shared before the conference day.'+(r==='presenter'?'<p style="margin:14px 0 0"><b>Step 1 done. Step 2 for presenters:</b> register and submit your paper in our Proceeding system (OJS).</p><a class="btn gold" style="margin-top:14px" href="'+OJS+'" target="_blank" rel="noopener">Register in OJS →</a>':'')+'</div>'}}
 </script>
 <a href="#" id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <style>#toTop{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 8px 20px #1d3b6140;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}#toTop.show{opacity:1;visibility:visible;transform:none}#toTop:hover{background:#ffc43f}#toTop svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}@media print{#toTop{display:none}}</style>
